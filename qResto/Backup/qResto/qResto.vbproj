@@ -1,0 +1,681 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="3.5" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.21022</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{41CA2827-D8C5-422B-8516-12E03DF13772}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>qResto.Program</StartupObject>
+    <RootNamespace>qResto</RootNamespace>
+    <AssemblyName>qResto</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>WindowsFormsWithCustomSubMain</MyType>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionStrict>Off</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+    <ApplicationIcon>qRestoIcon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>qResto.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>qResto.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Enterprise.Framework, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.Enterprise.InfoStore, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.ReportAppServer.Controllers, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.ReportSource, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Shared, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Windows.Forms, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Services, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\WINDOWS\assembly\GAC_MSIL\System.Web.Services\2.0.0.0__b03f5f7f11d50a3a\System.Web.Services.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows.Forms" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Form1.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.vb">
+      <DependentUpon>Form1.vb</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="InitializingForm.Designer.vb">
+      <DependentUpon>InitializingForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="InitializingForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainForm.Designer.vb">
+      <DependentUpon>MainForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="MainForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Program.vb" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="InitializingForm.resx">
+      <DependentUpon>InitializingForm.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MainForm.resx">
+      <DependentUpon>MainForm.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\acco.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\acco1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Accommodation.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Accommodation1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\alarm1.wav" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\automizer.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Branch-Engineering.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\categoryRoom.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\categoryRoom1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\checkIn.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\cheque.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\circle-credit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\close-xxl.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\company.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\computer_settings.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Credit-Card-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\currentStock.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Delivery.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Deliveryreturns.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\device.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\discount.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\dropDown.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\food category.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\food category1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\food item.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\foodItem.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\foodMaintenance.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\foodSale.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Invntory.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\location.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\location.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\location1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\MAIN-Hotel System.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\MAIN-Reserved Rooms.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\MAINTENANCE-Special Discount.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\MAINTENANCE-VIP Card.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\menu sales.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\menu sales1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\OTHER SETTINGS-Company Profile.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\OTHER SETTINGS-Computer Settings.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\paid account recievable.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\periodical.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\physicalCount.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\position.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\promo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\qhars.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\qmos.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\qmos1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\qmosMaintenance.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Qtech_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\rate1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\register.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\REPORTS-Cheque.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\REPORTS-Credit Card.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\REPORTS-Menu Sales.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\REPORTS-Menu Sales1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\REPORTS-Personal Credit.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\REPORTS-Sales Summary.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\REPORTS-Top N Menus.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\REPORTS-Top N Rooms.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\REPORTS-Void.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\reserve.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\reserved_room.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\rip.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\rip1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ROOM MAINTENANCE-Category.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ROOM MAINTENANCE-Location.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ROOM MAINTENANCE-Menu.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ROOM MAINTENANCE-Unit of Measurement.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\room.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\room1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\roomCounter.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\roomMaintenance.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\rooms.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\sales.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\sales1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\settings.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\settings2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\stock2.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\StockValue.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\system users.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\top N producs.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\unit of measurement.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\user access.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\USER MAINTENANCE-Register.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\USER MAINTENANCE-System User.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\USER MAINTENANCE-User Access.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\USER MAINTENANCE-User Account.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\user.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\user1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\userMaintenance.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Users-Image.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\vip card.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Resources\void.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BackupDatabase\BackupDatabase.vbproj">
+      <Project>{A4A91CF2-4EF1-4670-8918-3E9182EDEAE4}</Project>
+      <Name>BackupDatabase</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\BIR\BIR.vbproj">
+      <Project>{8EA2AD78-6AFF-4530-B3AD-D8A87C07D4EB}</Project>
+      <Name>BIR</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CashBox\CashBox.vbproj">
+      <Project>{47985BDC-83C8-4637-BDE3-A66A69038F2D}</Project>
+      <Name>CashBox</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Codes\Codes.vbproj">
+      <Project>{8FCB36A1-B3F4-4816-B8C8-91489DD01BAC}</Project>
+      <Name>Codes</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CommonControls\CommonControls.vbproj">
+      <Project>{390DCB85-8412-439E-9450-60DB0CAD26AE}</Project>
+      <Name>CommonControls</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CommonFunction\CommonFunction.vbproj">
+      <Project>{51A7E3E0-2F28-48D6-A272-6DCF71C82136}</Project>
+      <Name>CommonFunction</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Customer\Customer.vbproj">
+      <Project>{B99F720A-75D9-4A3C-9511-498B7CAA5147}</Project>
+      <Name>Customer</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DBSettings\DBSettings.vbproj">
+      <Project>{7F289A6A-9A14-4217-B491-7124FEC04A08}</Project>
+      <Name>DBSettings</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\formCompanyProfile\CompanyProfile.vbproj">
+      <Project>{9ED6F05C-0AD9-47CF-95CE-09C29214C7E6}</Project>
+      <Name>CompanyProfile</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\formComputerSettings\ComputerSettings.vbproj">
+      <Project>{D2289AD1-4B1F-4721-846E-0FE038069A2E}</Project>
+      <Name>ComputerSettings</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\formCustomDiscount\CustomDiscount.vbproj">
+      <Project>{1C9DB7D5-3323-4E75-AC6D-E37461B39CA8}</Project>
+      <Name>CustomDiscount</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\formDashBoard\DashBoard.vbproj">
+      <Project>{7F14E02B-9C83-4047-9F1B-4343EC0C20BC}</Project>
+      <Name>DashBoard</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\formLocation\Location.vbproj">
+      <Project>{B4B5F1D7-4C44-42DC-ABA6-7B4BE31D24EA}</Project>
+      <Name>Location</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\formLogin\Login.vbproj">
+      <Project>{0430950C-F341-48C1-A175-714016A27721}</Project>
+      <Name>Login</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\formMenuCategory\MenuCategory.vbproj">
+      <Project>{22A83B3F-707F-48E4-B2CE-77D3AB8980C6}</Project>
+      <Name>MenuCategory</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\formMenuItem\MenuItem.vbproj">
+      <Project>{339AD421-6C30-486D-9447-3A0CAD9909D4}</Project>
+      <Name>MenuItem</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\formOrdering\Ordering.vbproj">
+      <Project>{D48C6C9A-662F-4892-A011-D5B01263F92C}</Project>
+      <Name>Ordering</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\formOverride\Override.vbproj">
+      <Project>{DC955EF5-3841-4165-A512-F57FB24D2705}</Project>
+      <Name>Override</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\formReports\Reports.vbproj">
+      <Project>{CFFCFB98-A922-478A-BDB8-DFB254907131}</Project>
+      <Name>Reports</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\formSpecialDiscount\SpecialDiscount.vbproj">
+      <Project>{FBC3D35C-723A-497F-82AB-59F792CA8CC2}</Project>
+      <Name>SpecialDiscount</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\formUnit\MenuUnit.vbproj">
+      <Project>{038CC4D5-7E3B-4B23-9937-F4A08F11C02B}</Project>
+      <Name>MenuUnit</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\formUser\User.vbproj">
+      <Project>{F496161F-5437-44CD-86D8-73476D0E8E91}</Project>
+      <Name>User</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\GlobalVariables\GlobalVariables.vbproj">
+      <Project>{A91242B8-0A87-4970-8EDF-EF9F58562BB1}</Project>
+      <Name>GlobalVariables</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Inventory\Inventory.vbproj">
+      <Project>{2FAA76B5-D144-45EA-A6C5-CB11ACD9AD30}</Project>
+      <Name>Inventory</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PoleDisplay\PoleDisplay.vbproj">
+      <Project>{0B6390A6-2A02-44F2-A866-DBF4810FE334}</Project>
+      <Name>PoleDisplay</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\StarMall\StarMall.vbproj">
+      <Project>{6E2FD937-C6E2-42BC-9010-251A171B9152}</Project>
+      <Name>StarMall</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Tables\Tables.vbproj">
+      <Project>{F2C76653-822C-4575-9FDA-BCE52B637E35}</Project>
+      <Name>Tables</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\TrialMaker\TrialMaker\TrialMaker.csproj">
+      <Project>{2A803CAE-16F1-44C4-BF6D-2CAE88CDE659}</Project>
+      <Name>TrialMaker</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Void\Void.vbproj">
+      <Project>{8698140F-1C02-4E6B-948F-248CD2C19D9B}</Project>
+      <Name>Void</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\WaitersCode\WaitersCode.vbproj">
+      <Project>{580BD8C6-8237-447F-8183-2D8E750B10D9}</Project>
+      <Name>WaitersCode</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\windows_hotkey\windows_hotkey.csproj">
+      <Project>{B188FF52-5C30-4C2F-83D8-B6B20372BE96}</Project>
+      <Name>windows_hotkey</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\qresto_banner.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\MAIN-Restaurant System.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\MAIN-Restaurant System2.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Void3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\MAINTENANCE-Tables2.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\MAINTENANCE-Table Category1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\USER MAINTENANCE-Waiters2.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\MAINTENANCE-Special Discount1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\MAINTENANCE-VIP Card2.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Customer.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\MAINTENANCE-Suppliers1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\database.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Data-Database-Backup-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\INVENTORY REPORTS-Current Stock1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\INVENTORY-Stock Value.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\INVENTORY-Items1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\INVENTORY-Current Stock1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\INVENTORY-Menu Ingredients1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\RESTAURANT REPORTS-Profit1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\RESTAURANT REPORTS-Receipt1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\RESTAURANT REPORTS-Orders1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\RESTAURANT REPORTS-Daily Gross Sales1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\RESTAURANT REPORTS-Top N Products1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\receipt.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\sc.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\dailysales.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\pwd.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\esales2.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Audit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\E-Journal.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Void Transaction.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\BIR.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="qRestoIcon.ico" />
+    <None Include="Resources\monthly sales report_48.png" />
+    <None Include="Resources\z reading reports_48_png.png" />
+    <None Include="Resources\z reading reports_48.jpg" />
+    <None Include="Resources\cash box_48.png" />
+    <None Include="Resources\cash box_64.png" />
+    <None Include="Resources\mall-report.png" />
+    <None Include="Resources\per-iem-report.png" />
+    <None Include="Resources\daily-report.png" />
+    <None Include="Resources\cash-box.png" />
+    <None Include="Resources\mall-settings.png" />
+    <None Include="Resources\cash-register-machine.png" />
+    <None Include="Resources\E-Journal1.png" />
+    <None Include="Resources\Void Transaction1.png" />
+    <None Include="Resources\BIR Sales Summary.png" />
+    <None Include="Resources\INVENTORY REPORTS-Delivery.jpg" />
+    <None Include="Resources\INVENTORY REPORTS-Stock Value.jpg" />
+    <None Include="Resources\INVENTORY REPORTS-Current Stock2.jpg" />
+    <None Include="Resources\Parcel1.jpeg" />
+    <None Include="Resources\restore database.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

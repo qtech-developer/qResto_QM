@@ -1,0 +1,34 @@
+﻿Public Class mGlobalVariables
+    Public Shared mUserID As Integer
+    Public Shared mTableID As Integer
+    Public Shared mTableName As String
+    Public Shared mTransactionID As Integer
+    Public Shared mOverride As Boolean
+    Public Shared mReason As String
+    Public Shared mVoidUserID As Integer
+    Public Shared mUserName As String
+    Public Shared mShiftID As Integer
+    Public Shared mWaiterID As Integer
+    Public Shared mWaiterName As String
+    Public Shared mCustomerCount As Integer
+    Public Shared mWaiterIsSupervisor As Boolean
+    Public Shared mIsVat As Boolean
+    Public Shared mCutOffDate As DateTime
+    Public Shared mIsServerOnline As Boolean
+    Public Shared mIsCashier As Boolean
+    Public Shared mServerIPAddress As String
+    Public Shared mHostPing As String
+    Public Shared mCheckUploadingOfSales As Boolean
+    Public Shared mIsHostOnline As Boolean
+    Public Shared mPrintORHeaderFirst As Boolean
+    Public Shared mCutoffHour As Boolean
+    Public Shared mCutoffDay As Boolean
+    Public Shared mCutoffStart As TimeSpan
+    Public Shared mCutoffEnd As TimeSpan
+    Public Shared mExpectedCutoffStart As DateTime
+    Public Shared mExpectedCutoffEnd As DateTime
+    Public Shared mSendViaFTP As Boolean
+    Public Shared mMall As Integer
+    Public Shared mPrinter As Boolean
+    Public Shared mPrintProcessSummary As Boolean
+End Class

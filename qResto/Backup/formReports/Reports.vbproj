@@ -1,0 +1,916 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="3.5" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.21022</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{CFFCFB98-A922-478A-BDB8-DFB254907131}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <StartupObject>
+    </StartupObject>
+    <RootNamespace>Reports</RootNamespace>
+    <AssemblyName>Reports</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>Windows</MyType>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionStrict>Off</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>Reports.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>Reports.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.Enterprise.Framework, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.Enterprise.InfoStore, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.ReportSource, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.Shared, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.Windows.Forms, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="itextsharp, Version=5.5.8.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\QTECH\qResto\qResto\bin\Debug\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Services, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Windows\assembly\GAC_MSIL\System.Web.Services\2.0.0.0__b03f5f7f11d50a3a\System.Web.Services.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows.Forms" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Ayala Mall\crptAyalaMonthlyDailySales.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptAyalaMonthlyDailySales.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Ayala Mall\crptAyalaMonthlyGrossSales.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptAyalaMonthlyGrossSales.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Ayala Mall\crptAyalaZReading1.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptAyalaZReading1.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Ayala Mall\FormAyalaZReading.Designer.vb">
+      <DependentUpon>FormAyalaZReading.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Ayala Mall\FormAyalaZReading.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Ayala Mall\FormMonthlySalesReport.Designer.vb">
+      <DependentUpon>FormMonthlySalesReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Ayala Mall\FormMonthlySalesReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Cheque.Designer.vb">
+      <DependentUpon>Cheque.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Cheque.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="crptAuditTrail.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptAuditTrail.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptBillingStatement.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptBillingStatement.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptComparativeSalesReport.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptComparativeSalesReport.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptDailyGrossSales.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptDailyGrossSales.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptDailySales.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptDailySales.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptDailySalesSummaryBIR.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptDailySalesSummaryBIR.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptDetailedPerOR.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptDetailedPerOR.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptDetailedSummaryBIR.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptDetailedSummaryBIR.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptESales.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptESales.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptMenuSales.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptMenuSales.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptOR.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptOR.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptORHeader.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptORHeader.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptORVoid.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptORVoid.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptProfit.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptProfit.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptPWDDiscount.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptPWDDiscount.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptReprintOR.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptReprintOR.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptSalesSummaryBIR.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptSalesSummaryBIR.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptSalesSummaryVoidTransactions.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptSalesSummaryVoidTransactions.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptSCDiscount.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptSCDiscount.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptTopNMenu.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptTopNMenu.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptXReading.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptXReading.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptYReading.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptYReading.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptZReading.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptZReading.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptZReadingReview.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptZReadingReview.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="EJournal\crptEJournalOR.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptEJournalOR.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="EJournal\crptEJournalXReading.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptEJournalXReading.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="EJournal\crptEJournalYReading.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptEJournalYReading.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="EJournal\crptEJournalZReading.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptEJournalZReading.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FormAuditTrail.Designer.vb">
+      <DependentUpon>FormAuditTrail.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FormAuditTrail.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormComparativeSales.Designer.vb">
+      <DependentUpon>FormComparativeSales.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FormComparativeSales.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormComparativeSalesReport.Designer.vb">
+      <DependentUpon>FormComparativeSalesReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FormComparativeSalesReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormDailyGrossSales.Designer.vb">
+      <DependentUpon>FormDailyGrossSales.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FormDailyGrossSales.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormDailySales.Designer.vb">
+      <DependentUpon>FormDailySales.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FormDailySales.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormDailySalesSummaryBIR.Designer.vb">
+      <DependentUpon>FormDailySalesSummaryBIR.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FormDailySalesSummaryBIR.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormDetailedPerOR.Designer.vb">
+      <DependentUpon>FormDetailedPerOR.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FormDetailedPerOR.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormEJournal.Designer.vb">
+      <DependentUpon>FormEJournal.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FormEJournal.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormESales.Designer.vb">
+      <DependentUpon>FormESales.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FormESales.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormProfit.Designer.vb">
+      <DependentUpon>FormProfit.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfit.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormPWDDiscount.Designer.vb">
+      <DependentUpon>FormPWDDiscount.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FormPWDDiscount.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormReceipt.Designer.vb">
+      <DependentUpon>FormReceipt.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FormReceipt.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormSCReport.Designer.vb">
+      <DependentUpon>FormSCReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FormSCReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormVoidTransactions.Designer.vb">
+      <DependentUpon>FormVoidTransactions.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FormVoidTransactions.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormXReport.Designer.vb">
+      <DependentUpon>FormXReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FormXReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CreditCard.Designer.vb">
+      <DependentUpon>CreditCard.vb</DependentUpon>
+    </Compile>
+    <Compile Include="CreditCard.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="crptCheque.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptCheque.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptCreditCard.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptCreditCard.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptPersonalCredit.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptPersonalCredit.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="crptVoidedMenu.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptVoidedMenu.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FormYReading.Designer.vb">
+      <DependentUpon>FormYReading.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FormYReading.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormZReadingReview.Designer.vb">
+      <DependentUpon>FormZReadingReview.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FormZReadingReview.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormZReport.Designer.vb">
+      <DependentUpon>FormZReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FormZReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Inventory\FormInventoryDeliveryReport.Designer.vb">
+      <DependentUpon>FormInventoryDeliveryReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Inventory\FormInventoryDeliveryReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Inventory\crptInventoryDeliveryReport.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptInventoryDeliveryReport.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Inventory\FormInventoryStockValue.Designer.vb">
+      <DependentUpon>FormInventoryStockValue.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Inventory\FormInventoryStockValue.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Inventory\crptStockValue.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptStockValue.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Inventory\FormInventoryCurrentStock.Designer.vb">
+      <DependentUpon>FormInventoryCurrentStock.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Inventory\FormInventoryCurrentStock.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Inventory\crptCurrentStock.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptCurrentStock.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Inventory\crptInventoryDetailedReport.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptInventoryDetailedReport.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Inventory\FormInventoryDetailedReport.Designer.vb">
+      <DependentUpon>FormInventoryDetailedReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Inventory\FormInventoryDetailedReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MenuOrdering.Designer.vb">
+      <DependentUpon>MenuOrdering.vb</DependentUpon>
+    </Compile>
+    <Compile Include="MenuOrdering.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Other Reports\crptPerHourReport.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptPerHourReport.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Other Reports\FormPerItemReport.Designer.vb">
+      <DependentUpon>FormPerItemReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Other Reports\FormPerItemReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Other Reports\crptDailyTransactionCountDetailed.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptDailyTransactionCountDetailed.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Other Reports\crptDailyTransactionCountSummary.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptDailyTransactionCountSummary.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Other Reports\crptPerItemReport.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>crptPerItemReport.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Other Reports\FormDailyTransactionCountReport.Designer.vb">
+      <DependentUpon>FormDailyTransactionCountReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Other Reports\FormDailyTransactionCountReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PersonalCredit.Designer.vb">
+      <DependentUpon>PersonalCredit.vb</DependentUpon>
+    </Compile>
+    <Compile Include="PersonalCredit.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SalesSummary.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SalesSummary.Designer.vb">
+      <DependentUpon>SalesSummary.vb</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Printing.vb" />
+    <Compile Include="TopNMenu.Designer.vb">
+      <DependentUpon>TopNMenu.vb</DependentUpon>
+    </Compile>
+    <Compile Include="TopNMenu.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="VoidedOrder.Designer.vb">
+      <DependentUpon>VoidedOrder.vb</DependentUpon>
+    </Compile>
+    <Compile Include="VoidedOrder.vb">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Ayala Mall\crptAyalaMonthlyDailySales.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptAyalaMonthlyDailySales.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Ayala Mall\crptAyalaMonthlyGrossSales.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptAyalaMonthlyGrossSales.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Ayala Mall\crptAyalaZReading1.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptAyalaZReading1.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Ayala Mall\FormAyalaZReading.resx">
+      <DependentUpon>FormAyalaZReading.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Ayala Mall\FormMonthlySalesReport.resx">
+      <DependentUpon>FormMonthlySalesReport.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Cheque.resx">
+      <DependentUpon>Cheque.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptAuditTrail.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptAuditTrail.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptBillingStatement.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptBillingStatement.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptComparativeSalesReport.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptComparativeSalesReport.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptDailyGrossSales.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptDailyGrossSales.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptDailySales.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptDailySales.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptDailySalesSummaryBIR.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptDailySalesSummaryBIR.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptDetailedPerOR.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptDetailedPerOR.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptDetailedSummaryBIR.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptDetailedSummaryBIR.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptESales.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptESales.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptMenuSales.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptMenuSales.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptOR.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptOR.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptORHeader.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptORHeader.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptORVoid.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptORVoid.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptProfit.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptProfit.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptPWDDiscount.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptPWDDiscount.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptReprintOR.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptReprintOR.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptSalesSummaryBIR.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptSalesSummaryBIR.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptSalesSummaryVoidTransactions.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptSalesSummaryVoidTransactions.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptSCDiscount.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptSCDiscount.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptTopNMenu.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptTopNMenu.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptXReading.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptXReading.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptYReading.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptYReading.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptZReading.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptZReading.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptZReadingReview.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptZReadingReview.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EJournal\crptEJournalOR.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptEJournalOR.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EJournal\crptEJournalXReading.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptEJournalXReading.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EJournal\crptEJournalYReading.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptEJournalYReading.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EJournal\crptEJournalZReading.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptEJournalZReading.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormAuditTrail.resx">
+      <DependentUpon>FormAuditTrail.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormComparativeSales.resx">
+      <DependentUpon>FormComparativeSales.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormComparativeSalesReport.resx">
+      <DependentUpon>FormComparativeSalesReport.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormDailyGrossSales.resx">
+      <DependentUpon>FormDailyGrossSales.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormDailySales.resx">
+      <DependentUpon>FormDailySales.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormDailySalesSummaryBIR.resx">
+      <DependentUpon>FormDailySalesSummaryBIR.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormDetailedPerOR.resx">
+      <DependentUpon>FormDetailedPerOR.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormEJournal.resx">
+      <DependentUpon>FormEJournal.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormESales.resx">
+      <DependentUpon>FormESales.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormProfit.resx">
+      <DependentUpon>FormProfit.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormPWDDiscount.resx">
+      <DependentUpon>FormPWDDiscount.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormReceipt.resx">
+      <DependentUpon>FormReceipt.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormSCReport.resx">
+      <DependentUpon>FormSCReport.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormVoidTransactions.resx">
+      <DependentUpon>FormVoidTransactions.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormXReport.resx">
+      <DependentUpon>FormXReport.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CreditCard.resx">
+      <DependentUpon>CreditCard.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptCheque.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptCheque.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptCreditCard.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptCreditCard.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptPersonalCredit.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptPersonalCredit.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="crptVoidedMenu.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptVoidedMenu.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormYReading.resx">
+      <DependentUpon>FormYReading.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormZReadingReview.resx">
+      <DependentUpon>FormZReadingReview.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormZReport.resx">
+      <DependentUpon>FormZReport.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Inventory\FormInventoryDeliveryReport.resx">
+      <DependentUpon>FormInventoryDeliveryReport.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Inventory\crptInventoryDeliveryReport.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptInventoryDeliveryReport.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Inventory\FormInventoryStockValue.resx">
+      <DependentUpon>FormInventoryStockValue.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Inventory\crptStockValue.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptStockValue.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Inventory\FormInventoryCurrentStock.resx">
+      <DependentUpon>FormInventoryCurrentStock.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Inventory\crptCurrentStock.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptCurrentStock.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Inventory\crptInventoryDetailedReport.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptInventoryDetailedReport.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Inventory\FormInventoryDetailedReport.resx">
+      <DependentUpon>FormInventoryDetailedReport.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MenuOrdering.resx">
+      <DependentUpon>MenuOrdering.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Other Reports\crptPerHourReport.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptPerHourReport.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Other Reports\FormPerItemReport.resx">
+      <DependentUpon>FormPerItemReport.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Other Reports\crptDailyTransactionCountDetailed.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptDailyTransactionCountDetailed.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Other Reports\crptDailyTransactionCountSummary.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptDailyTransactionCountSummary.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Other Reports\crptPerItemReport.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>crptPerItemReport.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Other Reports\FormDailyTransactionCountReport.resx">
+      <DependentUpon>FormDailyTransactionCountReport.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PersonalCredit.resx">
+      <DependentUpon>PersonalCredit.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SalesSummary.resx">
+      <DependentUpon>SalesSummary.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TopNMenu.resx">
+      <DependentUpon>TopNMenu.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="VoidedOrder.resx">
+      <DependentUpon>VoidedOrder.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{967B4E0D-AD0C-4609-AB67-0FA40C0206D8}" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Codes\Codes.vbproj">
+      <Project>{8FCB36A1-B3F4-4816-B8C8-91489DD01BAC}</Project>
+      <Name>Codes</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CommonControls\CommonControls.vbproj">
+      <Project>{390DCB85-8412-439E-9450-60DB0CAD26AE}</Project>
+      <Name>CommonControls</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CommonFunction\CommonFunction.vbproj">
+      <Project>{51A7E3E0-2F28-48D6-A272-6DCF71C82136}</Project>
+      <Name>CommonFunction</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\GlobalVariables\GlobalVariables.vbproj">
+      <Project>{A91242B8-0A87-4970-8EDF-EF9F58562BB1}</Project>
+      <Name>GlobalVariables</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\StarMall\StarMall.vbproj">
+      <Project>{6E2FD937-C6E2-42BC-9010-251A171B9152}</Project>
+      <Name>StarMall</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
