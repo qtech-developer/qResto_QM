@@ -22,32 +22,32 @@ Partial Class FoodOrdering
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.components = New System.ComponentModel.Container
-        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle
-        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle
+        Me.components = New System.ComponentModel.Container()
+        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FoodOrdering))
-        Me.Label1 = New System.Windows.Forms.Label
-        Me.Label2 = New System.Windows.Forms.Label
-        Me.Label3 = New System.Windows.Forms.Label
-        Me.lblTotal = New System.Windows.Forms.Label
-        Me.Label4 = New System.Windows.Forms.Label
-        Me.txtRemarks = New CommonControls.qTextBox
-        Me.tblMenuItem = New CommonControls.qTableLayoutPanel
-        Me.tblCategory = New CommonControls.qTableLayoutPanel
-        Me.btnCloseOrder = New CommonControls.qButton
-        Me.dgMenuOrdering = New CommonControls.qDataGridView
-        Me.clmnID = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.clmnName = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.clmnQTY = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.clmnTotal = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.clmnLocation = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.clmnPrice = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.clmnCost = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.clmnRemarks = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.clmnPrinter_Name = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.txtSearch = New CommonControls.qTextBox
-        Me.CloseButton1 = New CommonControls.CloseButton
-        Me.btnDelete = New CommonControls.qButton
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.lblTotal = New System.Windows.Forms.Label()
+        Me.Label4 = New System.Windows.Forms.Label()
+        Me.txtRemarks = New CommonControls.qTextBox()
+        Me.tblMenuItem = New CommonControls.qTableLayoutPanel()
+        Me.tblCategory = New CommonControls.qTableLayoutPanel()
+        Me.btnCloseOrder = New CommonControls.qButton()
+        Me.dgMenuOrdering = New CommonControls.qDataGridView()
+        Me.clmnID = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.clmnName = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.clmnQTY = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.clmnTotal = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.clmnLocation = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.clmnPrice = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.clmnCost = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.clmnRemarks = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.clmnPrinter_Name = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.txtSearch = New CommonControls.qTextBox()
+        Me.CloseButton1 = New CommonControls.CloseButton()
+        Me.btnDelete = New CommonControls.qButton()
         Me.Timer1 = New System.Windows.Forms.Timer(Me.components)
         CType(Me.dgMenuOrdering, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.CloseButton1, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -86,7 +86,7 @@ Partial Class FoodOrdering
         'lblTotal
         '
         Me.lblTotal.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-                    Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblTotal.BackColor = System.Drawing.Color.Black
         Me.lblTotal.Font = New System.Drawing.Font("Segoe UI", 48.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTotal.ForeColor = System.Drawing.Color.Lime
@@ -119,10 +119,10 @@ Partial Class FoodOrdering
         'tblMenuItem
         '
         Me.tblMenuItem.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-                    Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.tblMenuItem.AutoScroll = True
         Me.tblMenuItem.ColumnCount = 1
-        Me.tblMenuItem.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle)
+        Me.tblMenuItem.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle())
         Me.tblMenuItem.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20.0!))
         Me.tblMenuItem.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20.0!))
         Me.tblMenuItem.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20.0!))
@@ -131,17 +131,17 @@ Partial Class FoodOrdering
         Me.tblMenuItem.Name = "tblMenuItem"
         Me.tblMenuItem.Padding = New System.Windows.Forms.Padding(0, 0, 20, 0)
         Me.tblMenuItem.RowCount = 1
-        Me.tblMenuItem.RowStyles.Add(New System.Windows.Forms.RowStyle)
+        Me.tblMenuItem.RowStyles.Add(New System.Windows.Forms.RowStyle())
         Me.tblMenuItem.Size = New System.Drawing.Size(724, 263)
         Me.tblMenuItem.TabIndex = 12
         '
         'tblCategory
         '
         Me.tblCategory.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-                    Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.tblCategory.AutoScroll = True
         Me.tblCategory.ColumnCount = 1
-        Me.tblCategory.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle)
+        Me.tblCategory.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle())
         Me.tblCategory.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20.0!))
         Me.tblCategory.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20.0!))
         Me.tblCategory.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20.0!))
@@ -150,7 +150,7 @@ Partial Class FoodOrdering
         Me.tblCategory.Name = "tblCategory"
         Me.tblCategory.Padding = New System.Windows.Forms.Padding(0, 0, 20, 0)
         Me.tblCategory.RowCount = 1
-        Me.tblCategory.RowStyles.Add(New System.Windows.Forms.RowStyle)
+        Me.tblCategory.RowStyles.Add(New System.Windows.Forms.RowStyle())
         Me.tblCategory.Size = New System.Drawing.Size(724, 224)
         Me.tblCategory.TabIndex = 11
         '
@@ -262,7 +262,7 @@ Partial Class FoodOrdering
         'txtSearch
         '
         Me.txtSearch.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-                    Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtSearch.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSearch.Location = New System.Drawing.Point(40, 436)
         Me.txtSearch.Name = "txtSearch"

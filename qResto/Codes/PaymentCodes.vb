@@ -92,89 +92,90 @@ Public Class PaymentCodes
         Return result
     End Function
 
-    Public Function mInsertUpdatePayment(ByVal id As String, _
-  ByVal transaction_id As Integer, _
-  ByVal cutoff_date As DateTime, _
-  ByVal date_transaction As DateTime, _
-  ByVal customer_count As Integer, _
-  ByVal regular_customer_count As Integer, _
-  ByVal sc_count As Integer, _
-  ByVal pwd_count As Integer, _
-  ByVal special_discount_name As String, _
-  ByVal special_discount_vat As Decimal, _
-  ByVal special_discount_is_percent As Boolean, _
-  ByVal special_discount_text As Decimal, _
-  ByVal special_discount_amount As Decimal, _
-  ByVal custom_control_no As String, _
-  ByVal custom_name As String, _
-  ByVal custom_is_percent As Boolean, _
-  ByVal custom_discount_text As Decimal, _
-  ByVal custom_discount_vat As Decimal, _
-  ByVal custom_discount_amount As Decimal, _
-  ByVal gross_sales As Decimal, _
-  ByVal gross_dine_in As Decimal, _
-  ByVal gross_take_out As Decimal, _
-  ByVal gross_delivery As Decimal, _
-  ByVal sc_gross As Decimal, _
-  ByVal sc_discount As Decimal, _
-  ByVal pwd_gross As Decimal, _
-  ByVal pwd_discount As Decimal, _
-  ByVal pwd_vatable_sales As Decimal, _
-  ByVal pwd_vat As Decimal, _
-  ByVal regular_customer_gross As Decimal, _
-  ByVal regular_customer_vat As Decimal, _
-  ByVal regular_service_charge As Decimal, _
-  ByVal sc_service_charge As Decimal, _
-  ByVal pwd_service_charge As Decimal, _
-  ByVal service_charge_amount As Decimal, _
-  ByVal regular_service_charge_vat As Decimal, _
-  ByVal sc_service_charge_vat As Decimal, _
-  ByVal pwd_service_charge_vat As Decimal, _
-  ByVal service_charge_vat As Decimal, _
-  ByVal regular_delivery_charge As Decimal, _
-  ByVal sc_delivery_charge As Decimal, _
-  ByVal pwd_delivery_charge As Decimal, _
-  ByVal delivery_charge_amount As Decimal, _
-  ByVal regular_delivery_charge_vat As Decimal, _
-  ByVal sc_delivery_charge_vat As Decimal, _
-  ByVal pwd_delivery_charge_vat As Decimal, _
-  ByVal delivery_charge_vat As Decimal, _
-  ByVal sales_exclusive_of_vat As Decimal, _
-  ByVal net_sales As Decimal, _
-  ByVal receipt_total As Decimal, _
-  ByVal vat As Decimal, _
-  ByVal vatable As Decimal, _
-  ByVal vat_exempt As Decimal, _
-  ByVal zero_rated As Decimal, _
-  ByVal sspt As Decimal, _
-  ByVal total_amount_due As Decimal, _
-  ByVal or_no As String, _
-  ByVal terminal_id As String, _
-  ByVal terminal_name As String, _
-  ByVal branch_name As String, _
-  ByVal reset_count As Integer, _
-  ByVal void As Boolean, _
-  ByVal table_name As String, _
-  ByVal waiters_name As String, _
-  ByVal start_date As DateTime, _
-  ByVal end_date As DateTime, _
-  ByVal is_vat As Boolean, _
-  ByVal sc_vat As Decimal, _
-  ByVal zero_rated_vat As Decimal, _
- ByVal settings_service_charge As Integer, _
- ByVal settings_delivery_charge As Decimal, _
- ByVal settings_delivery_charge_is_percent As Boolean, _
- ByVal no_of_items As Decimal, _
- ByVal shift_id As Integer, _
-ByVal total_order As Decimal, _
-ByVal sc_total_order As Decimal, _
-ByVal pwd_total_order As Decimal, _
-ByVal or_less_vat As Decimal, _
-ByVal special_discount_id As Integer) As String
+    Public Function mInsertUpdatePayment(ByVal id As String,
+  ByVal transaction_id As Integer,
+  ByVal cutoff_date As DateTime,
+  ByVal date_transaction As DateTime,
+  ByVal customer_count As Integer,
+  ByVal regular_customer_count As Integer,
+  ByVal sc_count As Integer,
+  ByVal pwd_count As Integer,
+  ByVal special_discount_name As String,
+  ByVal special_discount_vat As Decimal,
+  ByVal special_discount_is_percent As Boolean,
+  ByVal special_discount_text As Decimal,
+  ByVal special_discount_amount As Decimal,
+  ByVal custom_control_no As String,
+  ByVal custom_name As String,
+  ByVal custom_is_percent As Boolean,
+  ByVal custom_discount_text As Decimal,
+  ByVal custom_discount_vat As Decimal,
+  ByVal custom_discount_amount As Decimal,
+  ByVal gross_sales As Decimal,
+  ByVal gross_dine_in As Decimal,
+  ByVal gross_take_out As Decimal,
+  ByVal gross_delivery As Decimal,
+  ByVal sc_gross As Decimal,
+  ByVal sc_discount As Decimal,
+  ByVal pwd_gross As Decimal,
+  ByVal pwd_discount As Decimal,
+  ByVal pwd_vatable_sales As Decimal,
+  ByVal pwd_vat As Decimal,
+  ByVal regular_customer_gross As Decimal,
+  ByVal regular_customer_vat As Decimal,
+  ByVal regular_service_charge As Decimal,
+  ByVal sc_service_charge As Decimal,
+  ByVal pwd_service_charge As Decimal,
+  ByVal service_charge_amount As Decimal,
+  ByVal regular_service_charge_vat As Decimal,
+  ByVal sc_service_charge_vat As Decimal,
+  ByVal pwd_service_charge_vat As Decimal,
+  ByVal service_charge_vat As Decimal,
+  ByVal regular_delivery_charge As Decimal,
+  ByVal sc_delivery_charge As Decimal,
+  ByVal pwd_delivery_charge As Decimal,
+  ByVal delivery_charge_amount As Decimal,
+  ByVal regular_delivery_charge_vat As Decimal,
+  ByVal sc_delivery_charge_vat As Decimal,
+  ByVal pwd_delivery_charge_vat As Decimal,
+  ByVal delivery_charge_vat As Decimal,
+  ByVal sales_exclusive_of_vat As Decimal,
+  ByVal net_sales As Decimal,
+  ByVal receipt_total As Decimal,
+  ByVal vat As Decimal,
+  ByVal vatable As Decimal,
+  ByVal vat_exempt As Decimal,
+  ByVal zero_rated As Decimal,
+  ByVal sspt As Decimal,
+  ByVal total_amount_due As Decimal,
+  ByVal or_no As String,
+  ByVal terminal_id As String,
+  ByVal terminal_name As String,
+  ByVal branch_name As String,
+  ByVal reset_count As Integer,
+  ByVal void As Boolean,
+  ByVal table_name As String,
+  ByVal waiters_name As String,
+  ByVal start_date As DateTime,
+  ByVal end_date As DateTime,
+  ByVal is_vat As Boolean,
+  ByVal sc_vat As Decimal,
+  ByVal zero_rated_vat As Decimal,
+ ByVal settings_service_charge As Integer,
+ ByVal settings_delivery_charge As Decimal,
+ ByVal settings_delivery_charge_is_percent As Boolean,
+ ByVal no_of_items As Decimal,
+ ByVal shift_id As Integer,
+ByVal total_order As Decimal,
+ByVal sc_total_order As Decimal,
+ByVal pwd_total_order As Decimal,
+ByVal or_less_vat As Decimal,
+ByVal special_discount_id As Integer,
+ByVal processed_by As String) As String
 
         Dim result As String
-        Dim arrInputParameters(81) As SqlParameter
-        Dim arrInputValues(81) As String
+        Dim arrInputParameters(82) As SqlParameter
+        Dim arrInputValues(82) As String
 
         arrInputParameters(0) = New SqlParameter("id", SqlDbType.VarChar)
         arrInputParameters(1) = New SqlParameter("transaction_id", SqlDbType.VarChar)
@@ -258,6 +259,7 @@ ByVal special_discount_id As Integer) As String
         arrInputParameters(79) = New SqlParameter("or_less_vat", SqlDbType.VarChar)
         arrInputParameters(80) = New SqlParameter("transaction_count", SqlDbType.VarChar)
         arrInputParameters(81) = New SqlParameter("special_discount_id", SqlDbType.VarChar)
+        arrInputParameters(82) = New SqlParameter("processed_by_user", SqlDbType.VarChar)
 
         arrInputValues(0) = id
         arrInputValues(1) = transaction_id
@@ -341,6 +343,7 @@ ByVal special_discount_id As Integer) As String
         arrInputValues(79) = or_less_vat
         arrInputValues(80) = rules_tables.mGetTransactionCount
         arrInputValues(81) = special_discount_id
+        arrInputValues(82) = processed_by
 
         result = dbset.mExecProcStr("qResto_spInsertPayment", arrInputParameters, arrInputValues)
         audit.InsertDeleteAudit("INSERT", "qResto_Payment", id, mGlobalVariables.mUserID)
@@ -753,16 +756,16 @@ ByVal special_discount_id As Integer) As String
 
         Return result
     End Function
-    Public Function mInsertPaymentMenuOrders(ByVal payment_id As String, _
-  ByVal name As String, _
-  ByVal price As Decimal, _
-  ByVal qty As Decimal, _
-  ByVal cost As Decimal, _
-  ByVal total As Decimal, _
-  ByVal remarks As String, _
-  ByVal _date As DateTime, _
-  ByVal order_type_id As Integer, _
-  ByVal table_name As String, _
+    Public Function mInsertPaymentMenuOrders(ByVal payment_id As String,
+  ByVal name As String,
+  ByVal price As Decimal,
+  ByVal qty As Decimal,
+  ByVal cost As Decimal,
+  ByVal total As Decimal,
+  ByVal remarks As String,
+  ByVal _date As DateTime,
+  ByVal order_type_id As Integer,
+  ByVal table_name As String,
   ByVal menu_id As Integer) As String
 
         Dim result As String
@@ -780,6 +783,7 @@ ByVal special_discount_id As Integer) As String
         arrInputParameters(8) = New SqlParameter("order_type_id", SqlDbType.VarChar)
         arrInputParameters(9) = New SqlParameter("table_name", SqlDbType.VarChar)
         arrInputParameters(10) = New SqlParameter("menu_id", SqlDbType.VarChar)
+
 
         arrInputValues(0) = payment_id
         arrInputValues(1) = name

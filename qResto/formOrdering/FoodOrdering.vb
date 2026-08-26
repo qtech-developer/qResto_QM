@@ -82,6 +82,16 @@ Public Class FoodOrdering
         For a As Integer = 0 To tblcolumn() - 3
             tblMenuItem.ColumnStyles.Add(New ColumnStyle(SizeType.AutoSize))
         Next
+
+        Dim searchText As String = txtSearch.Text.Replace("'", "''")
+        Dim filterExpr As String = $"name like '%{searchText}%'"
+        If category_id > 0 Then
+            filterExpr &= $" AND category_id={category_id}"
+        End If
+
+        Dim rows As DataRow() = dt.Select(filterExpr)
+        Dim buttonsToAdd As New List(Of Button)(rows.Length)
+
         For Each row As DataRow In dt.Select("name like '%" + txtSearch.Text + "%' AND category_id=" + IIf(category_id > 0, category_id.ToString(), "category_id"))
             Dim myButton = New Button()
             myButton.Name = row("id").ToString
@@ -98,8 +108,13 @@ Public Class FoodOrdering
             myButton.Font = New Font(myButton.Font.FontFamily(), 10, myButton.Font.Style)
             myButton.Location = New System.Drawing.Point(15, 15)
             AddHandler myButton.Click, AddressOf buttonMenuItem_click
-            tblMenuItem.Controls.Add(myButton)
+            'tblMenuItem.Controls.Add(myButton)
+            buttonsToAdd.Add(myButton)
         Next
+
+        tblMenuItem.Controls.AddRange(buttonsToAdd.ToArray())
+
+        tblMenuItem.ResumeLayout
     End Sub
     Private Sub buttonMenuItem_click(ByVal sender As System.Object, ByVal e As System.EventArgs)
         Dim button As Button = DirectCast(sender, Button)

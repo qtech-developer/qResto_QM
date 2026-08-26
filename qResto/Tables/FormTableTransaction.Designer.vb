@@ -22,33 +22,33 @@ Partial Class FormTableTransaction
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle
-        Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle
+        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FormTableTransaction))
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox
-        Me.lblTransactionCount = New System.Windows.Forms.Label
-        Me.Label5 = New System.Windows.Forms.Label
-        Me.btnCancel = New CommonControls.qButton
-        Me.btnSave = New CommonControls.qButton
-        Me.lblTotal = New System.Windows.Forms.Label
-        Me.txtCustomerCount = New System.Windows.Forms.NumericUpDown
-        Me.ddlTables = New System.Windows.Forms.ComboBox
-        Me.lblTransactionID = New System.Windows.Forms.Label
-        Me.Label6 = New System.Windows.Forms.Label
-        Me.Label4 = New System.Windows.Forms.Label
-        Me.Label3 = New System.Windows.Forms.Label
-        Me.Label2 = New System.Windows.Forms.Label
-        Me.Label1 = New System.Windows.Forms.Label
-        Me.GroupBox2 = New System.Windows.Forms.GroupBox
-        Me.btnDelete = New CommonControls.qButton
-        Me.QDataGridView1 = New CommonControls.qDataGridView
-        Me.clmnID = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.clmnName = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.clmnQTY = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.clmnAmount = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.btnNewOrder = New CommonControls.qButton
-        Me.btnBillOut = New CommonControls.qButton
-        Me.CloseButton1 = New CommonControls.CloseButton
+        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.lblTransactionCount = New System.Windows.Forms.Label()
+        Me.Label5 = New System.Windows.Forms.Label()
+        Me.btnCancel = New CommonControls.qButton()
+        Me.btnSave = New CommonControls.qButton()
+        Me.lblTotal = New System.Windows.Forms.Label()
+        Me.txtCustomerCount = New System.Windows.Forms.NumericUpDown()
+        Me.ddlTables = New System.Windows.Forms.ComboBox()
+        Me.lblTransactionID = New System.Windows.Forms.Label()
+        Me.Label6 = New System.Windows.Forms.Label()
+        Me.Label4 = New System.Windows.Forms.Label()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.GroupBox2 = New System.Windows.Forms.GroupBox()
+        Me.btnDelete = New CommonControls.qButton()
+        Me.QDataGridView1 = New CommonControls.qDataGridView()
+        Me.clmnID = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.clmnName = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.clmnQTY = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.clmnAmount = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.btnNewOrder = New CommonControls.qButton()
+        Me.btnBillOut = New CommonControls.qButton()
+        Me.CloseButton1 = New CommonControls.CloseButton()
         Me.GroupBox1.SuspendLayout()
         CType(Me.txtCustomerCount, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupBox2.SuspendLayout()
@@ -93,7 +93,7 @@ Partial Class FormTableTransaction
         Me.Label5.AutoSize = True
         Me.Label5.Location = New System.Drawing.Point(21, 65)
         Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(139, 21)
+        Me.Label5.Size = New System.Drawing.Size(138, 21)
         Me.Label5.TabIndex = 12
         Me.Label5.Text = "Transaction Count:"
         '
@@ -109,6 +109,7 @@ Partial Class FormTableTransaction
         Me.btnCancel.TabIndex = 11
         Me.btnCancel.Text = "Cancel"
         Me.btnCancel.UseVisualStyleBackColor = True
+        Me.btnCancel.Visible = False
         '
         'btnSave
         '
@@ -122,6 +123,7 @@ Partial Class FormTableTransaction
         Me.btnSave.TabIndex = 10
         Me.btnSave.Text = "Edit"
         Me.btnSave.UseVisualStyleBackColor = True
+        Me.btnSave.Visible = False
         '
         'lblTotal
         '
@@ -171,7 +173,7 @@ Partial Class FormTableTransaction
         Me.Label6.AutoSize = True
         Me.Label6.Location = New System.Drawing.Point(21, 171)
         Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(169, 21)
+        Me.Label6.Size = New System.Drawing.Size(167, 21)
         Me.Label6.TabIndex = 4
         Me.Label6.Text = "Total Amount Ordered:"
         '
@@ -180,7 +182,7 @@ Partial Class FormTableTransaction
         Me.Label4.AutoSize = True
         Me.Label4.Location = New System.Drawing.Point(21, 101)
         Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(50, 21)
+        Me.Label4.Size = New System.Drawing.Size(48, 21)
         Me.Label4.TabIndex = 2
         Me.Label4.Text = "Table:"
         '
@@ -198,7 +200,7 @@ Partial Class FormTableTransaction
         Me.Label2.AutoSize = True
         Me.Label2.Location = New System.Drawing.Point(21, 38)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(112, 21)
+        Me.Label2.Size = New System.Drawing.Size(111, 21)
         Me.Label2.TabIndex = 0
         Me.Label2.Text = "Transaction ID:"
         '
@@ -208,7 +210,7 @@ Partial Class FormTableTransaction
         Me.Label1.Font = New System.Drawing.Font("Segoe UI", 20.0!)
         Me.Label1.Location = New System.Drawing.Point(12, 9)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(153, 37)
+        Me.Label1.Size = New System.Drawing.Size(151, 37)
         Me.Label1.TabIndex = 2
         Me.Label1.Text = "Transaction"
         '
@@ -273,9 +275,9 @@ Partial Class FormTableTransaction
         'clmnQTY
         '
         Me.clmnQTY.DataPropertyName = "qty"
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle3.Format = "n2"
-        Me.clmnQTY.DefaultCellStyle = DataGridViewCellStyle3
+        DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle1.Format = "n2"
+        Me.clmnQTY.DefaultCellStyle = DataGridViewCellStyle1
         Me.clmnQTY.HeaderText = "QTY"
         Me.clmnQTY.Name = "clmnQTY"
         Me.clmnQTY.ReadOnly = True
@@ -283,9 +285,9 @@ Partial Class FormTableTransaction
         'clmnAmount
         '
         Me.clmnAmount.DataPropertyName = "total"
-        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle4.Format = "n2"
-        Me.clmnAmount.DefaultCellStyle = DataGridViewCellStyle4
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle2.Format = "n2"
+        Me.clmnAmount.DefaultCellStyle = DataGridViewCellStyle2
         Me.clmnAmount.HeaderText = "Amount"
         Me.clmnAmount.Name = "clmnAmount"
         Me.clmnAmount.ReadOnly = True

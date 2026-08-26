@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class FormPayment
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,11 +20,11 @@ Partial Class FormPayment
     'NOTE: The following procedure is required by the Windows Form Designer
     'It can be modified using the Windows Form Designer.  
     'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
-        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle6 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.lblTotal = New System.Windows.Forms.Label()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
         Me.txtCustomerCount = New System.Windows.Forms.NumericUpDown()
@@ -85,6 +85,13 @@ Partial Class FormPayment
         Me.Label41 = New System.Windows.Forms.Label()
         Me.Label43 = New System.Windows.Forms.Label()
         Me.Label44 = New System.Windows.Forms.Label()
+        Me.GrabFoodGroupBox = New System.Windows.Forms.GroupBox()
+        Me.GFAmountQTextBoxNumeric = New CommonControls.qTextBoxNumeric()
+        Me.GFOrderNoQTextBox = New CommonControls.qTextBox()
+        Me.GFDetailsQTextBox = New CommonControls.qTextBox()
+        Me.Label42 = New System.Windows.Forms.Label()
+        Me.Label45 = New System.Windows.Forms.Label()
+        Me.Label46 = New System.Windows.Forms.Label()
         Me.PaymayaGroupBox = New System.Windows.Forms.GroupBox()
         Me.PaymayaAmountQTextBoxNumeric = New CommonControls.qTextBoxNumeric()
         Me.PaymayaRefNumberQTextBox = New CommonControls.qTextBox()
@@ -173,13 +180,6 @@ Partial Class FormPayment
         Me.lblCompanyName = New System.Windows.Forms.Label()
         Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker()
         Me.TimerPingServer = New System.Windows.Forms.Timer(Me.components)
-        Me.GrabFoodGroupBox = New System.Windows.Forms.GroupBox()
-        Me.GFAmountQTextBoxNumeric = New CommonControls.qTextBoxNumeric()
-        Me.GFOrderNoQTextBox = New CommonControls.qTextBox()
-        Me.GFDetailsQTextBox = New CommonControls.qTextBox()
-        Me.Label42 = New System.Windows.Forms.Label()
-        Me.Label45 = New System.Windows.Forms.Label()
-        Me.Label46 = New System.Windows.Forms.Label()
         Me.GroupBox1.SuspendLayout()
         CType(Me.txtCustomerCount, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupBox2.SuspendLayout()
@@ -189,6 +189,7 @@ Partial Class FormPayment
         Me.grpBoxCheque.SuspendLayout()
         Me.CreditGroupBox.SuspendLayout()
         Me.FoodPandaGroupBox.SuspendLayout()
+        Me.GrabFoodGroupBox.SuspendLayout()
         Me.PaymayaGroupBox.SuspendLayout()
         Me.GcashGroupBox.SuspendLayout()
         Me.grpBoxCash.SuspendLayout()
@@ -198,7 +199,6 @@ Partial Class FormPayment
         Me.GroupBox5.SuspendLayout()
         Me.GroupBox7.SuspendLayout()
         Me.GroupBox6.SuspendLayout()
-        Me.GrabFoodGroupBox.SuspendLayout()
         Me.SuspendLayout()
         '
         'lblTotal
@@ -351,9 +351,9 @@ Partial Class FormPayment
         'clmnQTY
         '
         Me.clmnQTY.DataPropertyName = "qty"
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle3.Format = "n2"
-        Me.clmnQTY.DefaultCellStyle = DataGridViewCellStyle3
+        DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle5.Format = "n2"
+        Me.clmnQTY.DefaultCellStyle = DataGridViewCellStyle5
         Me.clmnQTY.HeaderText = "QTY"
         Me.clmnQTY.Name = "clmnQTY"
         Me.clmnQTY.ReadOnly = True
@@ -362,9 +362,9 @@ Partial Class FormPayment
         'clmnAmount
         '
         Me.clmnAmount.DataPropertyName = "total"
-        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle4.Format = "n2"
-        Me.clmnAmount.DefaultCellStyle = DataGridViewCellStyle4
+        DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle6.Format = "n2"
+        Me.clmnAmount.DefaultCellStyle = DataGridViewCellStyle6
         Me.clmnAmount.HeaderText = "Amount"
         Me.clmnAmount.Name = "clmnAmount"
         Me.clmnAmount.ReadOnly = True
@@ -814,6 +814,75 @@ Partial Class FormPayment
         Me.Label44.Size = New System.Drawing.Size(60, 21)
         Me.Label44.TabIndex = 2
         Me.Label44.Text = "Details:"
+        '
+        'GrabFoodGroupBox
+        '
+        Me.GrabFoodGroupBox.BackColor = System.Drawing.Color.DarkGreen
+        Me.GrabFoodGroupBox.Controls.Add(Me.GFAmountQTextBoxNumeric)
+        Me.GrabFoodGroupBox.Controls.Add(Me.GFOrderNoQTextBox)
+        Me.GrabFoodGroupBox.Controls.Add(Me.GFDetailsQTextBox)
+        Me.GrabFoodGroupBox.Controls.Add(Me.Label42)
+        Me.GrabFoodGroupBox.Controls.Add(Me.Label45)
+        Me.GrabFoodGroupBox.Controls.Add(Me.Label46)
+        Me.GrabFoodGroupBox.ForeColor = System.Drawing.Color.White
+        Me.GrabFoodGroupBox.Location = New System.Drawing.Point(5, 70)
+        Me.GrabFoodGroupBox.Name = "GrabFoodGroupBox"
+        Me.GrabFoodGroupBox.Size = New System.Drawing.Size(419, 388)
+        Me.GrabFoodGroupBox.TabIndex = 20
+        Me.GrabFoodGroupBox.TabStop = False
+        Me.GrabFoodGroupBox.Text = "Grab Food"
+        Me.GrabFoodGroupBox.Visible = False
+        '
+        'GFAmountQTextBoxNumeric
+        '
+        Me.GFAmountQTextBoxNumeric.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.GFAmountQTextBoxNumeric.Location = New System.Drawing.Point(124, 104)
+        Me.GFAmountQTextBoxNumeric.Name = "GFAmountQTextBoxNumeric"
+        Me.GFAmountQTextBoxNumeric.Size = New System.Drawing.Size(274, 29)
+        Me.GFAmountQTextBoxNumeric.TabIndex = 9
+        '
+        'GFOrderNoQTextBox
+        '
+        Me.GFOrderNoQTextBox.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.GFOrderNoQTextBox.Location = New System.Drawing.Point(125, 69)
+        Me.GFOrderNoQTextBox.Name = "GFOrderNoQTextBox"
+        Me.GFOrderNoQTextBox.Size = New System.Drawing.Size(276, 29)
+        Me.GFOrderNoQTextBox.TabIndex = 7
+        '
+        'GFDetailsQTextBox
+        '
+        Me.GFDetailsQTextBox.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.GFDetailsQTextBox.Location = New System.Drawing.Point(125, 34)
+        Me.GFDetailsQTextBox.Name = "GFDetailsQTextBox"
+        Me.GFDetailsQTextBox.Size = New System.Drawing.Size(276, 29)
+        Me.GFDetailsQTextBox.TabIndex = 6
+        '
+        'Label42
+        '
+        Me.Label42.AutoSize = True
+        Me.Label42.Location = New System.Drawing.Point(25, 109)
+        Me.Label42.Name = "Label42"
+        Me.Label42.Size = New System.Drawing.Size(69, 21)
+        Me.Label42.TabIndex = 5
+        Me.Label42.Text = "Amount:"
+        '
+        'Label45
+        '
+        Me.Label45.AutoSize = True
+        Me.Label45.Location = New System.Drawing.Point(26, 74)
+        Me.Label45.Name = "Label45"
+        Me.Label45.Size = New System.Drawing.Size(67, 21)
+        Me.Label45.TabIndex = 3
+        Me.Label45.Text = "Order #:"
+        '
+        'Label46
+        '
+        Me.Label46.AutoSize = True
+        Me.Label46.Location = New System.Drawing.Point(26, 37)
+        Me.Label46.Name = "Label46"
+        Me.Label46.Size = New System.Drawing.Size(60, 21)
+        Me.Label46.TabIndex = 2
+        Me.Label46.Text = "Details:"
         '
         'PaymayaGroupBox
         '
@@ -1775,75 +1844,6 @@ Partial Class FormPayment
         Me.TimerPingServer.Enabled = True
         Me.TimerPingServer.Interval = 10000
         '
-        'GrabFoodGroupBox
-        '
-        Me.GrabFoodGroupBox.BackColor = System.Drawing.Color.DarkGreen
-        Me.GrabFoodGroupBox.Controls.Add(Me.GFAmountQTextBoxNumeric)
-        Me.GrabFoodGroupBox.Controls.Add(Me.GFOrderNoQTextBox)
-        Me.GrabFoodGroupBox.Controls.Add(Me.GFDetailsQTextBox)
-        Me.GrabFoodGroupBox.Controls.Add(Me.Label42)
-        Me.GrabFoodGroupBox.Controls.Add(Me.Label45)
-        Me.GrabFoodGroupBox.Controls.Add(Me.Label46)
-        Me.GrabFoodGroupBox.ForeColor = System.Drawing.Color.White
-        Me.GrabFoodGroupBox.Location = New System.Drawing.Point(5, 70)
-        Me.GrabFoodGroupBox.Name = "GrabFoodGroupBox"
-        Me.GrabFoodGroupBox.Size = New System.Drawing.Size(419, 388)
-        Me.GrabFoodGroupBox.TabIndex = 20
-        Me.GrabFoodGroupBox.TabStop = False
-        Me.GrabFoodGroupBox.Text = "Grab Food"
-        Me.GrabFoodGroupBox.Visible = False
-        '
-        'GFAmountQTextBoxNumeric
-        '
-        Me.GFAmountQTextBoxNumeric.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.GFAmountQTextBoxNumeric.Location = New System.Drawing.Point(124, 104)
-        Me.GFAmountQTextBoxNumeric.Name = "GFAmountQTextBoxNumeric"
-        Me.GFAmountQTextBoxNumeric.Size = New System.Drawing.Size(274, 29)
-        Me.GFAmountQTextBoxNumeric.TabIndex = 9
-        '
-        'GFOrderNoQTextBox
-        '
-        Me.GFOrderNoQTextBox.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.GFOrderNoQTextBox.Location = New System.Drawing.Point(125, 69)
-        Me.GFOrderNoQTextBox.Name = "GFOrderNoQTextBox"
-        Me.GFOrderNoQTextBox.Size = New System.Drawing.Size(276, 29)
-        Me.GFOrderNoQTextBox.TabIndex = 7
-        '
-        'GFDetailsQTextBox
-        '
-        Me.GFDetailsQTextBox.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.GFDetailsQTextBox.Location = New System.Drawing.Point(125, 34)
-        Me.GFDetailsQTextBox.Name = "GFDetailsQTextBox"
-        Me.GFDetailsQTextBox.Size = New System.Drawing.Size(276, 29)
-        Me.GFDetailsQTextBox.TabIndex = 6
-        '
-        'Label42
-        '
-        Me.Label42.AutoSize = True
-        Me.Label42.Location = New System.Drawing.Point(25, 109)
-        Me.Label42.Name = "Label42"
-        Me.Label42.Size = New System.Drawing.Size(69, 21)
-        Me.Label42.TabIndex = 5
-        Me.Label42.Text = "Amount:"
-        '
-        'Label45
-        '
-        Me.Label45.AutoSize = True
-        Me.Label45.Location = New System.Drawing.Point(26, 74)
-        Me.Label45.Name = "Label45"
-        Me.Label45.Size = New System.Drawing.Size(67, 21)
-        Me.Label45.TabIndex = 3
-        Me.Label45.Text = "Order #:"
-        '
-        'Label46
-        '
-        Me.Label46.AutoSize = True
-        Me.Label46.Location = New System.Drawing.Point(26, 37)
-        Me.Label46.Name = "Label46"
-        Me.Label46.Size = New System.Drawing.Size(60, 21)
-        Me.Label46.TabIndex = 2
-        Me.Label46.Text = "Details:"
-        '
         'FormPayment
         '
         Me.AcceptButton = Me.btnOK
@@ -1883,6 +1883,8 @@ Partial Class FormPayment
         Me.CreditGroupBox.PerformLayout()
         Me.FoodPandaGroupBox.ResumeLayout(False)
         Me.FoodPandaGroupBox.PerformLayout()
+        Me.GrabFoodGroupBox.ResumeLayout(False)
+        Me.GrabFoodGroupBox.PerformLayout()
         Me.PaymayaGroupBox.ResumeLayout(False)
         Me.PaymayaGroupBox.PerformLayout()
         Me.GcashGroupBox.ResumeLayout(False)
@@ -1899,8 +1901,6 @@ Partial Class FormPayment
         Me.GroupBox7.PerformLayout()
         Me.GroupBox6.ResumeLayout(False)
         Me.GroupBox6.PerformLayout()
-        Me.GrabFoodGroupBox.ResumeLayout(False)
-        Me.GrabFoodGroupBox.PerformLayout()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

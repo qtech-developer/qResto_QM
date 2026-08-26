@@ -20,6 +20,7 @@ Public Class FormPayment
     Dim senior_citizen_count As Integer
     Dim person_with_disability_count As Integer
     Dim company_count As Integer
+    Dim processed_by_user As String
 #Region "Mode of Payment"
     Private Sub rbtnCash_CheckedChanged(ByVal sender As System.Object, ByVal e As System.EventArgs)
 
@@ -943,7 +944,8 @@ Public Class FormPayment
                                                         sc_total_order,
                                                         pwd_total_order,
                                                         or_less_vat,
-                                                        ddlSpecialDiscount.SelectedValue)
+                                                        ddlSpecialDiscount.SelectedValue,
+                                                        processed_by_user)
     End Sub
     Private Sub insertPaymentFoodPanda(ByVal payment_id As String)
         Dim amount As Decimal = com_func.toNumber(FPAmountQTextBoxNumeric.Text)
@@ -954,7 +956,7 @@ Public Class FormPayment
     Private Sub insertPaymentGrabFood(ByVal payment_id As String)
         Dim amount As Decimal = com_func.toNumber(GFAmountQTextBoxNumeric.Text)
         If amount > 0 Then
-            Dim result As String = rules.mInsertGC(payment_id, GFDetailsQTextBox.Text, GFOrderNoQTextBox.Text, amount)
+            Dim result As String = rules.mInsertGrabFood(payment_id, GFDetailsQTextBox.Text, GFOrderNoQTextBox.Text, amount)
         End If
     End Sub
     Private Sub insertPaymentCash(ByVal payment_id As String)
@@ -1219,8 +1221,18 @@ Public Class FormPayment
         pole_display.PoleDisplayMessage("Amount Due", total_amount_due)
     End Sub
     Private Sub btnOK_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnOK.Click
-
         If CDec(lblTotal.Text) <= 0 Then
+            Dim processed_by As New FormProcessedBy
+            processed_by.ShowDialog()
+            processed_by_user = processed_by.processed_by_user
+
+            processed_by_user = processed_by.processed_by_user
+            If (String.IsNullOrEmpty(processed_by_user)) Then
+                MsgBox("Please select a user first!", MsgBoxStyle.Exclamation, "qResto")
+                Return
+            End If
+
+
             btnExactAmount.Enabled = False
             btnOK.Enabled = False
             transaction_ok()
@@ -1375,6 +1387,14 @@ Public Class FormPayment
         txtCash.Text = ""
     End Sub
     Private Sub btnExactAmount_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnExactAmount.Click
+        Dim processed_by As New FormProcessedBy
+        processed_by.ShowDialog()
+        processed_by_user = processed_by.processed_by_user
+        If (String.IsNullOrEmpty(processed_by_user)) Then
+            MsgBox("Please select a user first!", MsgBoxStyle.Exclamation, "qResto")
+            Return
+        End If
+
         btnExactAmount.Enabled = False
         btnOK.Enabled = False
         txtCash.Text = total_amount_due()
@@ -1693,5 +1713,10 @@ Public Class FormPayment
 
     Private Sub GFAmountQTextBoxNumeric_TextChanged(sender As Object, e As EventArgs) Handles GFAmountQTextBoxNumeric.TextChanged
         lblTotal.Text = total_text()
+    End Sub
+
+    Private Sub QButton1_Click(sender As Object, e As EventArgs)
+        Dim processor_form As New FormProcessedBy
+        processor_form.ShowDialog()
     End Sub
 End Class

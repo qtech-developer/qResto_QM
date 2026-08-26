@@ -98,6 +98,12 @@
     <Compile Include="FormPaymentCustomer.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FormProcessedBy.Designer.vb">
+      <DependentUpon>FormProcessedBy.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FormProcessedBy.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FormSearchCustomer.Designer.vb">
       <DependentUpon>FormSearchCustomer.vb</DependentUpon>
     </Compile>
@@ -129,6 +135,9 @@
     <EmbeddedResource Include="FormPaymentCustomer.resx">
       <DependentUpon>FormPaymentCustomer.vb</DependentUpon>
       <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormProcessedBy.resx">
+      <DependentUpon>FormProcessedBy.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormSearchCustomer.resx">
       <DependentUpon>FormSearchCustomer.vb</DependentUpon>
