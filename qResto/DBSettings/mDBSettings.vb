@@ -72,6 +72,40 @@ Public Class mDBSettings
 
         Return ret_val
     End Function
+
+    Public Function mExecProcScalarStr(ByVal sp_name As String, Optional ByVal prmArray() As SqlParameter = Nothing, Optional ByVal values() As String = Nothing) As String
+        Dim ret_val As String = ""
+
+        Try
+            mOpen_DB()
+            sql_command = New SqlCommand(sp_name, sql_conn)
+            With sql_command
+                .CommandType = CommandType.StoredProcedure
+
+                If Not prmArray Is Nothing Then
+                    Dim j As Integer
+                    For j = 0 To prmArray.Length - 1
+                        .Parameters.Add(prmArray(j)).Value = values(j)
+                    Next j
+                End If
+            End With
+
+            ' ExecuteScalar grabs the first column of the first row!
+            Dim dbResult As Object = sql_command.ExecuteScalar()
+
+            If dbResult IsNot Nothing AndAlso Not IsDBNull(dbResult) Then
+                ret_val = dbResult.ToString()
+            End If
+
+            mClose_DB()
+        Catch ex As Exception
+            ret_val = "" ' Returning blank is usually safer than returning the error message string for scalar checks
+            Me.mClose_DB()
+        End Try
+
+        Return ret_val
+    End Function
+
     Public Function mExecProcDt(ByVal sp_name As String, Optional ByVal prmArray() As SqlParameter = Nothing, Optional ByVal values() As String = Nothing) As DataTable
         Dim ds As New DataSet
 

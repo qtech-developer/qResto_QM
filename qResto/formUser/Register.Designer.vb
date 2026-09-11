@@ -23,30 +23,32 @@ Partial Class Register
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(Register))
-        Me.Label1 = New System.Windows.Forms.Label
-        Me.Label2 = New System.Windows.Forms.Label
-        Me.Label3 = New System.Windows.Forms.Label
-        Me.Label4 = New System.Windows.Forms.Label
-        Me.Label5 = New System.Windows.Forms.Label
-        Me.Label6 = New System.Windows.Forms.Label
-        Me.txtfirstname = New CommonControls.qTextBox
-        Me.txtmiddlename = New CommonControls.qTextBox
-        Me.txtlastname = New CommonControls.qTextBox
-        Me.txtusername = New CommonControls.qTextBox
-        Me.txtpassword = New CommonControls.qTextBox
-        Me.txtrepassword = New CommonControls.qTextBox
-        Me.Label7 = New System.Windows.Forms.Label
-        Me.btnSave = New CommonControls.qButton
-        Me.CloseButton1 = New CommonControls.CloseButton
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox
-        Me.Label8 = New System.Windows.Forms.Label
-        Me.Label9 = New System.Windows.Forms.Label
-        Me.Panel1 = New System.Windows.Forms.Panel
-        Me.rbtnOverrideYes = New System.Windows.Forms.RadioButton
-        Me.rbtnOverrideNo = New System.Windows.Forms.RadioButton
-        Me.Panel2 = New System.Windows.Forms.Panel
-        Me.rbtnCashierNo = New System.Windows.Forms.RadioButton
-        Me.rbtnCashierYes = New System.Windows.Forms.RadioButton
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.Label4 = New System.Windows.Forms.Label()
+        Me.Label5 = New System.Windows.Forms.Label()
+        Me.Label6 = New System.Windows.Forms.Label()
+        Me.txtfirstname = New CommonControls.qTextBox()
+        Me.txtmiddlename = New CommonControls.qTextBox()
+        Me.txtlastname = New CommonControls.qTextBox()
+        Me.txtusername = New CommonControls.qTextBox()
+        Me.txtpassword = New CommonControls.qTextBox()
+        Me.txtrepassword = New CommonControls.qTextBox()
+        Me.Label7 = New System.Windows.Forms.Label()
+        Me.btnSave = New CommonControls.qButton()
+        Me.CloseButton1 = New CommonControls.CloseButton()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
+        Me.Label8 = New System.Windows.Forms.Label()
+        Me.Label9 = New System.Windows.Forms.Label()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.rbtnOverrideNo = New System.Windows.Forms.RadioButton()
+        Me.rbtnOverrideYes = New System.Windows.Forms.RadioButton()
+        Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.rbtnCashierNo = New System.Windows.Forms.RadioButton()
+        Me.rbtnCashierYes = New System.Windows.Forms.RadioButton()
+        Me.txtOverrideCode = New CommonControls.qTextBox()
+        Me.Label10 = New System.Windows.Forms.Label()
         CType(Me.CloseButton1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
@@ -59,14 +61,14 @@ Partial Class Register
         Me.Label1.Font = New System.Drawing.Font("Segoe UI", 24.0!)
         Me.Label1.Location = New System.Drawing.Point(-1, 0)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(136, 45)
+        Me.Label1.Size = New System.Drawing.Size(135, 45)
         Me.Label1.TabIndex = 1
         Me.Label1.Text = "Register"
         '
         'Label2
         '
         Me.Label2.AutoSize = True
-        Me.Label2.Location = New System.Drawing.Point(52, 81)
+        Me.Label2.Location = New System.Drawing.Point(55, 81)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(82, 21)
         Me.Label2.TabIndex = 2
@@ -75,7 +77,7 @@ Partial Class Register
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.Location = New System.Drawing.Point(52, 116)
+        Me.Label3.Location = New System.Drawing.Point(55, 116)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(100, 21)
         Me.Label3.TabIndex = 3
@@ -84,7 +86,7 @@ Partial Class Register
         'Label4
         '
         Me.Label4.AutoSize = True
-        Me.Label4.Location = New System.Drawing.Point(52, 150)
+        Me.Label4.Location = New System.Drawing.Point(55, 150)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(80, 21)
         Me.Label4.TabIndex = 4
@@ -104,7 +106,7 @@ Partial Class Register
         Me.Label6.AutoSize = True
         Me.Label6.Location = New System.Drawing.Point(55, 222)
         Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(80, 21)
+        Me.Label6.Size = New System.Drawing.Size(79, 21)
         Me.Label6.TabIndex = 6
         Me.Label6.Text = "Password:"
         '
@@ -145,25 +147,25 @@ Partial Class Register
         Me.txtpassword.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtpassword.Location = New System.Drawing.Point(200, 219)
         Me.txtpassword.Name = "txtpassword"
+        Me.txtpassword.PasswordChar = Global.Microsoft.VisualBasic.ChrW(9679)
         Me.txtpassword.Size = New System.Drawing.Size(200, 29)
         Me.txtpassword.TabIndex = 5
-        Me.txtpassword.UseSystemPasswordChar = True
         '
         'txtrepassword
         '
         Me.txtrepassword.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtrepassword.Location = New System.Drawing.Point(200, 254)
         Me.txtrepassword.Name = "txtrepassword"
+        Me.txtrepassword.PasswordChar = Global.Microsoft.VisualBasic.ChrW(9679)
         Me.txtrepassword.Size = New System.Drawing.Size(200, 29)
         Me.txtrepassword.TabIndex = 6
-        Me.txtrepassword.UseSystemPasswordChar = True
         '
         'Label7
         '
         Me.Label7.AutoSize = True
         Me.Label7.Location = New System.Drawing.Point(55, 257)
         Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(141, 21)
+        Me.Label7.Size = New System.Drawing.Size(139, 21)
         Me.Label7.TabIndex = 12
         Me.Label7.Text = "Re-Type Password:"
         '
@@ -174,7 +176,7 @@ Partial Class Register
         Me.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnSave.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnSave.ForeColor = System.Drawing.Color.White
-        Me.btnSave.Location = New System.Drawing.Point(168, 366)
+        Me.btnSave.Location = New System.Drawing.Point(168, 412)
         Me.btnSave.Name = "btnSave"
         Me.btnSave.Size = New System.Drawing.Size(100, 40)
         Me.btnSave.TabIndex = 14
@@ -213,7 +215,7 @@ Partial Class Register
         'Label9
         '
         Me.Label9.AutoSize = True
-        Me.Label9.Location = New System.Drawing.Point(55, 332)
+        Me.Label9.Location = New System.Drawing.Point(55, 365)
         Me.Label9.Name = "Label9"
         Me.Label9.Size = New System.Drawing.Size(65, 21)
         Me.Label9.TabIndex = 19
@@ -228,16 +230,6 @@ Partial Class Register
         Me.Panel1.Size = New System.Drawing.Size(200, 35)
         Me.Panel1.TabIndex = 20
         '
-        'rbtnOverrideYes
-        '
-        Me.rbtnOverrideYes.AutoSize = True
-        Me.rbtnOverrideYes.Location = New System.Drawing.Point(3, 5)
-        Me.rbtnOverrideYes.Name = "rbtnOverrideYes"
-        Me.rbtnOverrideYes.Size = New System.Drawing.Size(52, 25)
-        Me.rbtnOverrideYes.TabIndex = 7
-        Me.rbtnOverrideYes.Text = "Yes"
-        Me.rbtnOverrideYes.UseVisualStyleBackColor = True
-        '
         'rbtnOverrideNo
         '
         Me.rbtnOverrideNo.AutoSize = True
@@ -250,11 +242,21 @@ Partial Class Register
         Me.rbtnOverrideNo.Text = "No"
         Me.rbtnOverrideNo.UseVisualStyleBackColor = True
         '
+        'rbtnOverrideYes
+        '
+        Me.rbtnOverrideYes.AutoSize = True
+        Me.rbtnOverrideYes.Location = New System.Drawing.Point(3, 5)
+        Me.rbtnOverrideYes.Name = "rbtnOverrideYes"
+        Me.rbtnOverrideYes.Size = New System.Drawing.Size(51, 25)
+        Me.rbtnOverrideYes.TabIndex = 7
+        Me.rbtnOverrideYes.Text = "Yes"
+        Me.rbtnOverrideYes.UseVisualStyleBackColor = True
+        '
         'Panel2
         '
         Me.Panel2.Controls.Add(Me.rbtnCashierNo)
         Me.Panel2.Controls.Add(Me.rbtnCashierYes)
-        Me.Panel2.Location = New System.Drawing.Point(200, 325)
+        Me.Panel2.Location = New System.Drawing.Point(200, 358)
         Me.Panel2.Name = "Panel2"
         Me.Panel2.Size = New System.Drawing.Size(200, 35)
         Me.Panel2.TabIndex = 21
@@ -276,10 +278,29 @@ Partial Class Register
         Me.rbtnCashierYes.AutoSize = True
         Me.rbtnCashierYes.Location = New System.Drawing.Point(3, 5)
         Me.rbtnCashierYes.Name = "rbtnCashierYes"
-        Me.rbtnCashierYes.Size = New System.Drawing.Size(52, 25)
+        Me.rbtnCashierYes.Size = New System.Drawing.Size(51, 25)
         Me.rbtnCashierYes.TabIndex = 9
         Me.rbtnCashierYes.Text = "Yes"
         Me.rbtnCashierYes.UseVisualStyleBackColor = True
+        '
+        'txtOverrideCode
+        '
+        Me.txtOverrideCode.Enabled = False
+        Me.txtOverrideCode.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtOverrideCode.Location = New System.Drawing.Point(200, 325)
+        Me.txtOverrideCode.Name = "txtOverrideCode"
+        Me.txtOverrideCode.PasswordChar = Global.Microsoft.VisualBasic.ChrW(9679)
+        Me.txtOverrideCode.Size = New System.Drawing.Size(200, 29)
+        Me.txtOverrideCode.TabIndex = 22
+        '
+        'Label10
+        '
+        Me.Label10.AutoSize = True
+        Me.Label10.Location = New System.Drawing.Point(55, 328)
+        Me.Label10.Name = "Label10"
+        Me.Label10.Size = New System.Drawing.Size(114, 21)
+        Me.Label10.TabIndex = 23
+        Me.Label10.Text = "Override Code:"
         '
         'Register
         '
@@ -287,7 +308,9 @@ Partial Class Register
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.DarkGreen
-        Me.ClientSize = New System.Drawing.Size(449, 418)
+        Me.ClientSize = New System.Drawing.Size(449, 484)
+        Me.Controls.Add(Me.txtOverrideCode)
+        Me.Controls.Add(Me.Label10)
         Me.Controls.Add(Me.Panel2)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.Label9)
@@ -349,4 +372,6 @@ Partial Class Register
     Friend WithEvents Panel2 As System.Windows.Forms.Panel
     Friend WithEvents rbtnCashierNo As System.Windows.Forms.RadioButton
     Friend WithEvents rbtnCashierYes As System.Windows.Forms.RadioButton
+    Friend WithEvents txtOverrideCode As CommonControls.qTextBox
+    Friend WithEvents Label10 As System.Windows.Forms.Label
 End Class

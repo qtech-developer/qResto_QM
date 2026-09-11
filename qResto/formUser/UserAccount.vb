@@ -28,11 +28,19 @@ Public Class UserAccount
     End Sub
 
     Private Sub btnUserSave_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnUserSave.Click
-        Dim result As String = rules.mInsertUpdateUserManagement(LoginVariables.mUserID, txtFirstname.Text, txtMiddlename.Text, txtLastname.Text, chkboxOverride.Checked, chkboxcashieryes.checked)
+        Dim user_id As Integer = LoginVariables.mUserID
+        Dim my_usercode As New UserCodes()
+        Dim override_code As Object = my_usercode.mGetOverrideCode(user_id)
+
+        If override_code = "None" Then
+            override_code = DBNull.Value
+        End If
+
+        Dim result As String = rules.mInsertUpdateUserManagement(LoginVariables.mUserID, txtFirstname.Text, txtMiddlename.Text, txtLastname.Text, chkboxOverride.Checked, chkBoxCashierYes.Checked, override_code)
         If IsNumeric(result) Then
-            MsgBox("Saved!", MsgBoxStyle.Information, "qHars")
+            MsgBox("Saved!", MsgBoxStyle.Information, "qResto")
         Else
-            MsgBox(result, MsgBoxStyle.Critical, "qHars")
+            MsgBox(result, MsgBoxStyle.Critical, "qResto")
         End If
     End Sub
 
@@ -40,9 +48,9 @@ Public Class UserAccount
         If txtNewPassword.Text = txtConfirmPassword.Text Then
             Dim result As String = rules.mUpdateUserPassword(txtConfirmPassword.Text, LoginVariables.mUserID)
             If IsNumeric(result) Then
-                MsgBox("Saved!", MsgBoxStyle.Information, "qHars")
+                MsgBox("Saved!", MsgBoxStyle.Information, "qResto")
             Else
-                MsgBox(result, MsgBoxStyle.Critical, "qHars")
+                MsgBox(result, MsgBoxStyle.Critical, "qResto")
             End If
         End If
     End Sub

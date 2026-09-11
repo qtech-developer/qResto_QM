@@ -18,7 +18,7 @@ Public Class FormVoid
                     frm.ShowDialog()
                     void()
                 Else
-                    Dim frm As New FormOverride
+                    Dim frm As New FormOverrideByCode
                     frm.ShowDialog()
                     If frm.status = True Then
                         void()
@@ -34,7 +34,7 @@ Public Class FormVoid
     Private Sub void()
         insertVoidOR()
         PrintVoidOR()
-        MsgBox("OR No. " & QTextBox1.Text & " has been void.", MsgBoxStyle.Information, "Void")
+        MsgBox("OR No. " & QTextBox1.Text & " has been voided.", MsgBoxStyle.Information, "Void")
     End Sub
     Private Sub insertVoidOR()
         Dim result As String = rules.mInsertVoidOR(QTextBox1.Text)

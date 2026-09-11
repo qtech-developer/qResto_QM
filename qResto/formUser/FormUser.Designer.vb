@@ -23,34 +23,37 @@ Partial Class FormUser
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FormUser))
-        Me.Label1 = New System.Windows.Forms.Label
-        Me.Label4 = New System.Windows.Forms.Label
-        Me.Label3 = New System.Windows.Forms.Label
-        Me.Label2 = New System.Windows.Forms.Label
-        Me.txtSearch = New CommonControls.qTextBox
-        Me.btnDelete = New CommonControls.qButton
-        Me.btnSave = New CommonControls.qButton
-        Me.txtlastname = New CommonControls.qTextBox
-        Me.txtmiddlename = New CommonControls.qTextBox
-        Me.txtfirstname = New CommonControls.qTextBox
-        Me.CloseButton1 = New CommonControls.CloseButton
-        Me.dgUser = New CommonControls.qDataGridView
-        Me.Panel2 = New System.Windows.Forms.Panel
-        Me.rbtnCashierNo = New System.Windows.Forms.RadioButton
-        Me.rbtnCashierYes = New System.Windows.Forms.RadioButton
-        Me.Panel1 = New System.Windows.Forms.Panel
-        Me.rbtnOverrideNo = New System.Windows.Forms.RadioButton
-        Me.rbtnOverrideYes = New System.Windows.Forms.RadioButton
-        Me.Label9 = New System.Windows.Forms.Label
-        Me.Label8 = New System.Windows.Forms.Label
-        Me.clmnID = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.clmnName = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.clmnMiddlename = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.clmnLastname = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.clmnOverrideid = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.clmnOverride = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.clmnCashier = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.clmnCashierName = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.Label4 = New System.Windows.Forms.Label()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.txtSearch = New CommonControls.qTextBox()
+        Me.btnDelete = New CommonControls.qButton()
+        Me.btnSave = New CommonControls.qButton()
+        Me.txtlastname = New CommonControls.qTextBox()
+        Me.txtmiddlename = New CommonControls.qTextBox()
+        Me.txtfirstname = New CommonControls.qTextBox()
+        Me.CloseButton1 = New CommonControls.CloseButton()
+        Me.dgUser = New CommonControls.qDataGridView()
+        Me.clmnID = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.clmnName = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.clmnMiddlename = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.clmnLastname = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.clmnOverrideid = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.clmnOverride = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.clmnCashier = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.clmnCashierName = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.rbtnCashierNo = New System.Windows.Forms.RadioButton()
+        Me.rbtnCashierYes = New System.Windows.Forms.RadioButton()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.rbtnOverrideNo = New System.Windows.Forms.RadioButton()
+        Me.rbtnOverrideYes = New System.Windows.Forms.RadioButton()
+        Me.Label9 = New System.Windows.Forms.Label()
+        Me.Label8 = New System.Windows.Forms.Label()
+        Me.Label5 = New System.Windows.Forms.Label()
+        Me.lblCodeHint = New System.Windows.Forms.Label()
+        Me.txtOverrideCode = New CommonControls.qTextBoxNumeric()
         CType(Me.CloseButton1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.dgUser, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel2.SuspendLayout()
@@ -70,7 +73,7 @@ Partial Class FormUser
         'Label4
         '
         Me.Label4.AutoSize = True
-        Me.Label4.Location = New System.Drawing.Point(139, 127)
+        Me.Label4.Location = New System.Drawing.Point(138, 127)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(80, 21)
         Me.Label4.TabIndex = 13
@@ -79,7 +82,7 @@ Partial Class FormUser
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.Location = New System.Drawing.Point(139, 93)
+        Me.Label3.Location = New System.Drawing.Point(138, 93)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(100, 21)
         Me.Label3.TabIndex = 12
@@ -88,7 +91,7 @@ Partial Class FormUser
         'Label2
         '
         Me.Label2.AutoSize = True
-        Me.Label2.Location = New System.Drawing.Point(139, 58)
+        Me.Label2.Location = New System.Drawing.Point(138, 58)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(82, 21)
         Me.Label2.TabIndex = 11
@@ -97,7 +100,7 @@ Partial Class FormUser
         'txtSearch
         '
         Me.txtSearch.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtSearch.Location = New System.Drawing.Point(7, 315)
+        Me.txtSearch.Location = New System.Drawing.Point(7, 347)
         Me.txtSearch.Name = "txtSearch"
         Me.txtSearch.Size = New System.Drawing.Size(765, 29)
         Me.txtSearch.TabIndex = 22
@@ -108,7 +111,7 @@ Partial Class FormUser
         Me.btnDelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnDelete.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnDelete.ForeColor = System.Drawing.Color.White
-        Me.btnDelete.Location = New System.Drawing.Point(358, 269)
+        Me.btnDelete.Location = New System.Drawing.Point(358, 301)
         Me.btnDelete.Name = "btnDelete"
         Me.btnDelete.Size = New System.Drawing.Size(100, 40)
         Me.btnDelete.TabIndex = 21
@@ -121,7 +124,7 @@ Partial Class FormUser
         Me.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnSave.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnSave.ForeColor = System.Drawing.Color.White
-        Me.btnSave.Location = New System.Drawing.Point(252, 269)
+        Me.btnSave.Location = New System.Drawing.Point(252, 301)
         Me.btnSave.Name = "btnSave"
         Me.btnSave.Size = New System.Drawing.Size(100, 40)
         Me.btnSave.TabIndex = 20
@@ -131,7 +134,7 @@ Partial Class FormUser
         'txtlastname
         '
         Me.txtlastname.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtlastname.Location = New System.Drawing.Point(259, 125)
+        Me.txtlastname.Location = New System.Drawing.Point(258, 125)
         Me.txtlastname.Name = "txtlastname"
         Me.txtlastname.Size = New System.Drawing.Size(246, 29)
         Me.txtlastname.TabIndex = 17
@@ -139,7 +142,7 @@ Partial Class FormUser
         'txtmiddlename
         '
         Me.txtmiddlename.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtmiddlename.Location = New System.Drawing.Point(259, 90)
+        Me.txtmiddlename.Location = New System.Drawing.Point(258, 90)
         Me.txtmiddlename.Name = "txtmiddlename"
         Me.txtmiddlename.Size = New System.Drawing.Size(246, 29)
         Me.txtmiddlename.TabIndex = 16
@@ -147,7 +150,7 @@ Partial Class FormUser
         'txtfirstname
         '
         Me.txtfirstname.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtfirstname.Location = New System.Drawing.Point(259, 55)
+        Me.txtfirstname.Location = New System.Drawing.Point(258, 55)
         Me.txtfirstname.Name = "txtfirstname"
         Me.txtfirstname.Size = New System.Drawing.Size(246, 29)
         Me.txtfirstname.TabIndex = 15
@@ -171,92 +174,12 @@ Partial Class FormUser
         Me.dgUser.BackgroundColor = System.Drawing.Color.DarkGreen
         Me.dgUser.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
         Me.dgUser.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.clmnID, Me.clmnName, Me.clmnMiddlename, Me.clmnLastname, Me.clmnOverrideid, Me.clmnOverride, Me.clmnCashier, Me.clmnCashierName})
-        Me.dgUser.Location = New System.Drawing.Point(0, 350)
+        Me.dgUser.Location = New System.Drawing.Point(0, 382)
         Me.dgUser.Name = "dgUser"
         Me.dgUser.RowHeadersVisible = False
         Me.dgUser.RowTemplate.DefaultCellStyle.ForeColor = System.Drawing.Color.Black
         Me.dgUser.Size = New System.Drawing.Size(786, 226)
         Me.dgUser.TabIndex = 24
-        '
-        'Panel2
-        '
-        Me.Panel2.Controls.Add(Me.rbtnCashierNo)
-        Me.Panel2.Controls.Add(Me.rbtnCashierYes)
-        Me.Panel2.Location = New System.Drawing.Point(259, 201)
-        Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(200, 35)
-        Me.Panel2.TabIndex = 28
-        '
-        'rbtnCashierNo
-        '
-        Me.rbtnCashierNo.AutoSize = True
-        Me.rbtnCashierNo.Checked = True
-        Me.rbtnCashierNo.Location = New System.Drawing.Point(61, 5)
-        Me.rbtnCashierNo.Name = "rbtnCashierNo"
-        Me.rbtnCashierNo.Size = New System.Drawing.Size(49, 25)
-        Me.rbtnCashierNo.TabIndex = 10
-        Me.rbtnCashierNo.TabStop = True
-        Me.rbtnCashierNo.Text = "No"
-        Me.rbtnCashierNo.UseVisualStyleBackColor = True
-        '
-        'rbtnCashierYes
-        '
-        Me.rbtnCashierYes.AutoSize = True
-        Me.rbtnCashierYes.Location = New System.Drawing.Point(3, 5)
-        Me.rbtnCashierYes.Name = "rbtnCashierYes"
-        Me.rbtnCashierYes.Size = New System.Drawing.Size(52, 25)
-        Me.rbtnCashierYes.TabIndex = 9
-        Me.rbtnCashierYes.Text = "Yes"
-        Me.rbtnCashierYes.UseVisualStyleBackColor = True
-        '
-        'Panel1
-        '
-        Me.Panel1.Controls.Add(Me.rbtnOverrideNo)
-        Me.Panel1.Controls.Add(Me.rbtnOverrideYes)
-        Me.Panel1.Location = New System.Drawing.Point(258, 160)
-        Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(200, 35)
-        Me.Panel1.TabIndex = 27
-        '
-        'rbtnOverrideNo
-        '
-        Me.rbtnOverrideNo.AutoSize = True
-        Me.rbtnOverrideNo.Checked = True
-        Me.rbtnOverrideNo.Location = New System.Drawing.Point(61, 5)
-        Me.rbtnOverrideNo.Name = "rbtnOverrideNo"
-        Me.rbtnOverrideNo.Size = New System.Drawing.Size(49, 25)
-        Me.rbtnOverrideNo.TabIndex = 8
-        Me.rbtnOverrideNo.TabStop = True
-        Me.rbtnOverrideNo.Text = "No"
-        Me.rbtnOverrideNo.UseVisualStyleBackColor = True
-        '
-        'rbtnOverrideYes
-        '
-        Me.rbtnOverrideYes.AutoSize = True
-        Me.rbtnOverrideYes.Location = New System.Drawing.Point(3, 5)
-        Me.rbtnOverrideYes.Name = "rbtnOverrideYes"
-        Me.rbtnOverrideYes.Size = New System.Drawing.Size(52, 25)
-        Me.rbtnOverrideYes.TabIndex = 7
-        Me.rbtnOverrideYes.Text = "Yes"
-        Me.rbtnOverrideYes.UseVisualStyleBackColor = True
-        '
-        'Label9
-        '
-        Me.Label9.AutoSize = True
-        Me.Label9.Location = New System.Drawing.Point(139, 211)
-        Me.Label9.Name = "Label9"
-        Me.Label9.Size = New System.Drawing.Size(65, 21)
-        Me.Label9.TabIndex = 26
-        Me.Label9.Text = "Cashier:"
-        '
-        'Label8
-        '
-        Me.Label8.AutoSize = True
-        Me.Label8.Location = New System.Drawing.Point(139, 170)
-        Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(114, 21)
-        Me.Label8.TabIndex = 25
-        Me.Label8.Text = "Allow Override"
         '
         'clmnID
         '
@@ -320,13 +243,126 @@ Partial Class FormUser
         Me.clmnCashierName.Name = "clmnCashierName"
         Me.clmnCashierName.ReadOnly = True
         '
+        'Panel2
+        '
+        Me.Panel2.Controls.Add(Me.rbtnCashierNo)
+        Me.Panel2.Controls.Add(Me.rbtnCashierYes)
+        Me.Panel2.Location = New System.Drawing.Point(258, 231)
+        Me.Panel2.Name = "Panel2"
+        Me.Panel2.Size = New System.Drawing.Size(200, 35)
+        Me.Panel2.TabIndex = 28
+        '
+        'rbtnCashierNo
+        '
+        Me.rbtnCashierNo.AutoSize = True
+        Me.rbtnCashierNo.Checked = True
+        Me.rbtnCashierNo.Location = New System.Drawing.Point(61, 5)
+        Me.rbtnCashierNo.Name = "rbtnCashierNo"
+        Me.rbtnCashierNo.Size = New System.Drawing.Size(49, 25)
+        Me.rbtnCashierNo.TabIndex = 10
+        Me.rbtnCashierNo.TabStop = True
+        Me.rbtnCashierNo.Text = "No"
+        Me.rbtnCashierNo.UseVisualStyleBackColor = True
+        '
+        'rbtnCashierYes
+        '
+        Me.rbtnCashierYes.AutoSize = True
+        Me.rbtnCashierYes.Location = New System.Drawing.Point(3, 5)
+        Me.rbtnCashierYes.Name = "rbtnCashierYes"
+        Me.rbtnCashierYes.Size = New System.Drawing.Size(51, 25)
+        Me.rbtnCashierYes.TabIndex = 9
+        Me.rbtnCashierYes.Text = "Yes"
+        Me.rbtnCashierYes.UseVisualStyleBackColor = True
+        '
+        'Panel1
+        '
+        Me.Panel1.Controls.Add(Me.rbtnOverrideNo)
+        Me.Panel1.Controls.Add(Me.rbtnOverrideYes)
+        Me.Panel1.Location = New System.Drawing.Point(258, 160)
+        Me.Panel1.Name = "Panel1"
+        Me.Panel1.Size = New System.Drawing.Size(200, 35)
+        Me.Panel1.TabIndex = 27
+        '
+        'rbtnOverrideNo
+        '
+        Me.rbtnOverrideNo.AutoSize = True
+        Me.rbtnOverrideNo.Checked = True
+        Me.rbtnOverrideNo.Location = New System.Drawing.Point(61, 5)
+        Me.rbtnOverrideNo.Name = "rbtnOverrideNo"
+        Me.rbtnOverrideNo.Size = New System.Drawing.Size(49, 25)
+        Me.rbtnOverrideNo.TabIndex = 8
+        Me.rbtnOverrideNo.TabStop = True
+        Me.rbtnOverrideNo.Text = "No"
+        Me.rbtnOverrideNo.UseVisualStyleBackColor = True
+        '
+        'rbtnOverrideYes
+        '
+        Me.rbtnOverrideYes.AutoSize = True
+        Me.rbtnOverrideYes.Location = New System.Drawing.Point(3, 5)
+        Me.rbtnOverrideYes.Name = "rbtnOverrideYes"
+        Me.rbtnOverrideYes.Size = New System.Drawing.Size(51, 25)
+        Me.rbtnOverrideYes.TabIndex = 7
+        Me.rbtnOverrideYes.Text = "Yes"
+        Me.rbtnOverrideYes.UseVisualStyleBackColor = True
+        '
+        'Label9
+        '
+        Me.Label9.AutoSize = True
+        Me.Label9.Location = New System.Drawing.Point(138, 238)
+        Me.Label9.Name = "Label9"
+        Me.Label9.Size = New System.Drawing.Size(65, 21)
+        Me.Label9.TabIndex = 26
+        Me.Label9.Text = "Cashier:"
+        '
+        'Label8
+        '
+        Me.Label8.AutoSize = True
+        Me.Label8.Location = New System.Drawing.Point(138, 170)
+        Me.Label8.Name = "Label8"
+        Me.Label8.Size = New System.Drawing.Size(114, 21)
+        Me.Label8.TabIndex = 25
+        Me.Label8.Text = "Allow Override"
+        '
+        'Label5
+        '
+        Me.Label5.AutoSize = True
+        Me.Label5.Location = New System.Drawing.Point(138, 203)
+        Me.Label5.Name = "Label5"
+        Me.Label5.Size = New System.Drawing.Size(114, 21)
+        Me.Label5.TabIndex = 29
+        Me.Label5.Text = "Override Code:"
+        '
+        'lblCodeHint
+        '
+        Me.lblCodeHint.AutoSize = True
+        Me.lblCodeHint.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblCodeHint.Location = New System.Drawing.Point(510, 204)
+        Me.lblCodeHint.Name = "lblCodeHint"
+        Me.lblCodeHint.Size = New System.Drawing.Size(218, 19)
+        Me.lblCodeHint.TabIndex = 31
+        Me.lblCodeHint.Text = "Leave blank to keep current code!"
+        '
+        'txtOverrideCode
+        '
+        Me.txtOverrideCode.Enabled = False
+        Me.txtOverrideCode.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtOverrideCode.Location = New System.Drawing.Point(258, 198)
+        Me.txtOverrideCode.MaxLength = 6
+        Me.txtOverrideCode.Name = "txtOverrideCode"
+        Me.txtOverrideCode.PasswordChar = Global.Microsoft.VisualBasic.ChrW(9679)
+        Me.txtOverrideCode.Size = New System.Drawing.Size(246, 29)
+        Me.txtOverrideCode.TabIndex = 32
+        '
         'FormUser
         '
         Me.AcceptButton = Me.btnSave
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.DarkGreen
-        Me.ClientSize = New System.Drawing.Size(784, 576)
+        Me.ClientSize = New System.Drawing.Size(784, 608)
+        Me.Controls.Add(Me.txtOverrideCode)
+        Me.Controls.Add(Me.lblCodeHint)
+        Me.Controls.Add(Me.Label5)
         Me.Controls.Add(Me.Panel2)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.Label9)
@@ -380,6 +416,8 @@ Partial Class FormUser
     Friend WithEvents rbtnOverrideYes As System.Windows.Forms.RadioButton
     Friend WithEvents Label9 As System.Windows.Forms.Label
     Friend WithEvents Label8 As System.Windows.Forms.Label
+    Friend WithEvents Label5 As System.Windows.Forms.Label
+    Friend WithEvents lblCodeHint As System.Windows.Forms.Label
     Friend WithEvents clmnID As System.Windows.Forms.DataGridViewTextBoxColumn
     Friend WithEvents clmnName As System.Windows.Forms.DataGridViewTextBoxColumn
     Friend WithEvents clmnMiddlename As System.Windows.Forms.DataGridViewTextBoxColumn
@@ -388,4 +426,5 @@ Partial Class FormUser
     Friend WithEvents clmnOverride As System.Windows.Forms.DataGridViewTextBoxColumn
     Friend WithEvents clmnCashier As System.Windows.Forms.DataGridViewTextBoxColumn
     Friend WithEvents clmnCashierName As System.Windows.Forms.DataGridViewTextBoxColumn
+    Friend WithEvents txtOverrideCode As CommonControls.qTextBoxNumeric
 End Class

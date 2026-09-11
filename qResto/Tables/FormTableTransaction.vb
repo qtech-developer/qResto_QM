@@ -111,7 +111,7 @@ Public Class FormTableTransaction
                 deleteOrder(mGlobalVariables.mUserID)
 
             Else
-                Dim frm As New FormOverride
+                Dim frm As New FormOverrideByCode
                 frm.ShowDialog()
                 If frm.status = True Then
 

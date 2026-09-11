@@ -125,18 +125,19 @@ Public Class UserCodes
         Return result
     End Function
 
-    Public Function mInsertUpdateUser(ByVal id As Integer, _
-     ByVal firstname As String, _
-     ByVal middlename As String, _
-     ByVal lastname As String, _
-     ByVal username As String, _
-     ByVal password As String, _
-     ByVal override As Boolean, _
-     ByVal cashier As Boolean) As String
+    Public Function mInsertUpdateUser(ByVal id As Integer,
+     ByVal firstname As String,
+     ByVal middlename As String,
+     ByVal lastname As String,
+     ByVal username As String,
+     ByVal password As String,
+     ByVal override As Boolean,
+     ByVal cashier As Boolean,
+     ByVal override_code As String) As String
 
         Dim result As String
-        Dim arrInputParameters(7) As SqlParameter
-        Dim arrInputValues(7) As String
+        Dim arrInputParameters(8) As SqlParameter
+        Dim arrInputValues(8) As String
 
         arrInputParameters(0) = New SqlParameter("id", SqlDbType.VarChar)
         arrInputParameters(1) = New SqlParameter("firstname", SqlDbType.VarChar)
@@ -146,6 +147,7 @@ Public Class UserCodes
         arrInputParameters(5) = New SqlParameter("password", SqlDbType.VarChar)
         arrInputParameters(6) = New SqlParameter("override", SqlDbType.VarChar)
         arrInputParameters(7) = New SqlParameter("cashier", SqlDbType.VarChar)
+        arrInputParameters(8) = New SqlParameter("override_code", SqlDbType.VarChar)
 
         arrInputValues(0) = id
         arrInputValues(1) = firstname
@@ -155,6 +157,7 @@ Public Class UserCodes
         arrInputValues(5) = com_func.getSHA1Hash(password)
         arrInputValues(6) = override
         arrInputValues(7) = cashier
+        arrInputValues(8) = override_code
 
         If id > 0 Then
             Dim dt As DataTable = Audit.mSetOldValues(id, "qResto_User")
@@ -171,16 +174,17 @@ Public Class UserCodes
 
         Return result
     End Function
-    Public Function mInsertUpdateUserManagement(ByVal id As Integer, _
-  ByVal firstname As String, _
-  ByVal middlename As String, _
-  ByVal lastname As String, _
-  ByVal override As Boolean, _
-  ByVal cashier As Boolean) As String
+    Public Function mInsertUpdateUserManagement(ByVal id As Integer,
+  ByVal firstname As String,
+  ByVal middlename As String,
+  ByVal lastname As String,
+  ByVal override As Boolean,
+  ByVal cashier As Boolean,
+  ByVal override_code As String) As String
 
         Dim result As String
-        Dim arrInputParameters(5) As SqlParameter
-        Dim arrInputValues(5) As String
+        Dim arrInputParameters(6) As SqlParameter
+        Dim arrInputValues(6) As String
 
         arrInputParameters(0) = New SqlParameter("id", SqlDbType.VarChar)
         arrInputParameters(1) = New SqlParameter("firstname", SqlDbType.VarChar)
@@ -188,6 +192,7 @@ Public Class UserCodes
         arrInputParameters(3) = New SqlParameter("lastname", SqlDbType.VarChar)
         arrInputParameters(4) = New SqlParameter("override", SqlDbType.VarChar)
         arrInputParameters(5) = New SqlParameter("cashier", SqlDbType.VarChar)
+        arrInputParameters(6) = New SqlParameter("override_code", SqlDbType.VarChar)
 
 
         arrInputValues(0) = id
@@ -196,6 +201,7 @@ Public Class UserCodes
         arrInputValues(3) = lastname
         arrInputValues(4) = override
         arrInputValues(5) = cashier
+        arrInputValues(6) = override_code
 
 
         If id > 0 Then
@@ -225,5 +231,45 @@ Public Class UserCodes
         result = dbset.mExecProcStr("qResto_spDeleteUser", arrInputParameters, arrInputValues)
         Audit.InsertDeleteAudit("DELETE", "qResto_User", id, mGlobalVariables.mUserID)
         Return result
+    End Function
+
+    Public Function mCheckOverrideCode(ByVal override_code As String, ByVal user_id As Integer) As Integer
+        Dim result As String
+
+        Dim arrInputParameters(1) As SqlParameter
+        Dim arrInputValues(1) As String
+
+        arrInputParameters(0) = New SqlParameter("current_user_id", SqlDbType.VarChar)
+        arrInputValues(0) = user_id
+
+        arrInputParameters(1) = New SqlParameter("override_code", SqlDbType.VarChar)
+        arrInputValues(1) = override_code
+
+        result = dbset.mExecProcScalarStr("qResto_spSelectUserOverrideCodeChecker", arrInputParameters, arrInputValues)
+
+        If Not String.IsNullOrEmpty(result) Then
+            Return Convert.ToInt32(result) ' Returns 1 if a match is found
+        Else
+            Return 0 ' Returns 0 if the query found nothing
+        End If
+    End Function
+
+    Public Function mGetOverrideCode(ByVal user_id As Integer) As String
+        Dim result As String
+
+        Dim arrInputParameters(0) As SqlParameter
+        Dim arrInputValues(0) As String
+
+        arrInputParameters(0) = New SqlParameter("user_id", SqlDbType.VarChar)
+        arrInputValues(0) = user_id
+
+        result = dbset.mExecProcScalarStr("qResto_spGetUserOverrideCode", arrInputParameters, arrInputValues)
+
+        If Not String.IsNullOrEmpty(result) Then
+            Return result
+        Else
+            Return ""
+        End If
+
     End Function
 End Class

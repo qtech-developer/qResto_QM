@@ -37,4 +37,22 @@ Public Class OverrideCode
         result = dbset.mExecProcStr("qResto_spInsertVoidOrder", arrInputParameters, arrInputValues)
         Return result
     End Function
+
+    Public Function mValidateOverrideCode(ByVal override_code As String) As Integer
+        Dim result As String = Nothing
+        Dim found_id As Integer = 0
+        Dim arrInputParameters(0) As SqlParameter
+        Dim arrInputValues(0) As String
+
+        arrInputParameters(0) = New SqlParameter("override_code", SqlDbType.VarChar)
+        arrInputValues(0) = override_code
+
+        result = dbset.mExecProcScalarStr("qResto_spSelectOverrideCodeUser", arrInputParameters, arrInputValues)
+
+        If Not String.IsNullOrEmpty(result) AndAlso IsNumeric(result) Then
+            found_id = Convert.ToInt32(result)
+        End If
+
+        Return found_id
+    End Function
 End Class

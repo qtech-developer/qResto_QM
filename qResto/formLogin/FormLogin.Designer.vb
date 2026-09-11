@@ -23,15 +23,15 @@ Partial Class FormLogin
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FormLogin))
-        Me.Label1 = New System.Windows.Forms.Label
-        Me.Label2 = New System.Windows.Forms.Label
-        Me.Label3 = New System.Windows.Forms.Label
-        Me.btnCloseButton = New CommonControls.CloseButton
-        Me.btnLogin = New CommonControls.qButton
-        Me.btnCancel = New CommonControls.qButton
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox
-        Me.txtUsername = New CommonControls.qTextBox
-        Me.txtPassword = New CommonControls.qTextBox
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.btnCloseButton = New CommonControls.CloseButton()
+        Me.btnLogin = New CommonControls.qButton()
+        Me.btnCancel = New CommonControls.qButton()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
+        Me.txtUsername = New CommonControls.qTextBox()
+        Me.txtPassword = New CommonControls.qTextBox()
         CType(Me.btnCloseButton, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
@@ -60,7 +60,7 @@ Partial Class FormLogin
         Me.Label3.AutoSize = True
         Me.Label3.Location = New System.Drawing.Point(162, 117)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(77, 21)
+        Me.Label3.Size = New System.Drawing.Size(76, 21)
         Me.Label3.TabIndex = 5
         Me.Label3.Text = "Password"
         '
@@ -125,7 +125,7 @@ Partial Class FormLogin
         Me.txtPassword.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtPassword.Location = New System.Drawing.Point(166, 141)
         Me.txtPassword.Name = "txtPassword"
-        Me.txtPassword.PasswordChar = Global.Microsoft.VisualBasic.ChrW(42)
+        Me.txtPassword.PasswordChar = Global.Microsoft.VisualBasic.ChrW(9679)
         Me.txtPassword.Size = New System.Drawing.Size(213, 29)
         Me.txtPassword.TabIndex = 2
         '
