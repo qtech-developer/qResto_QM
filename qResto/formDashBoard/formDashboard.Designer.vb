@@ -180,17 +180,18 @@ Partial Class formDashboard
         Me.PictureBox6.Size = New System.Drawing.Size(100, 100)
         Me.PictureBox6.TabIndex = 7
         Me.PictureBox6.TabStop = False
+        Me.PictureBox6.Visible = False
         '
         'Label9
         '
         Me.Label9.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label9.AutoSize = True
         Me.Label9.Font = New System.Drawing.Font("Segoe UI", 8.0!)
-        Me.Label9.Location = New System.Drawing.Point(993, 726)
+        Me.Label9.Location = New System.Drawing.Point(1023, 717)
         Me.Label9.Name = "Label9"
-        Me.Label9.Size = New System.Drawing.Size(108, 13)
+        Me.Label9.Size = New System.Drawing.Size(37, 13)
         Me.Label9.TabIndex = 8
-        Me.Label9.Text = "Powered by: QTECH"
+        Me.Label9.Text = "Demo"
         '
         'timerRefresh
         '

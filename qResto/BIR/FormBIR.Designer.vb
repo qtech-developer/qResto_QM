@@ -23,36 +23,36 @@ Partial Class FormBIR
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FormBIR))
-        Me.CloseButton1 = New CommonControls.CloseButton
-        Me.Label1 = New System.Windows.Forms.Label
-        Me.Label2 = New System.Windows.Forms.Label
-        Me.rbtnYes = New System.Windows.Forms.RadioButton
-        Me.rbtnNo = New System.Windows.Forms.RadioButton
-        Me.Label3 = New System.Windows.Forms.Label
-        Me.Label4 = New System.Windows.Forms.Label
-        Me.Label5 = New System.Windows.Forms.Label
-        Me.ddlOR_Prefix = New System.Windows.Forms.ComboBox
-        Me.btnSave = New CommonControls.qButton
-        Me.Label6 = New System.Windows.Forms.Label
-        Me.Label7 = New System.Windows.Forms.Label
-        Me.Label8 = New System.Windows.Forms.Label
-        Me.Label9 = New System.Windows.Forms.Label
-        Me.txtAccreditation_no = New CommonControls.qTextBox
-        Me.txtacc_date_issued = New CommonControls.qTextBox
-        Me.txtacc_valid_until = New CommonControls.qTextBox
-        Me.txtptu_no = New CommonControls.qTextBox
-        Me.txtptu_valid_until = New CommonControls.qTextBox
-        Me.txtptu_date_issued = New CommonControls.qTextBox
-        Me.Label10 = New System.Windows.Forms.Label
-        Me.txtReleased_date = New CommonControls.qTextBox
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox
-        Me.GroupBox2 = New System.Windows.Forms.GroupBox
-        Me.Label11 = New System.Windows.Forms.Label
-        Me.txtRelease_no = New CommonControls.qTextBox
-        Me.txtSN = New CommonControls.qTextBox
-        Me.Label12 = New System.Windows.Forms.Label
-        Me.txtMin = New CommonControls.qTextBox
-        Me.Label13 = New System.Windows.Forms.Label
+        Me.CloseButton1 = New CommonControls.CloseButton()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.rbtnYes = New System.Windows.Forms.RadioButton()
+        Me.rbtnNo = New System.Windows.Forms.RadioButton()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.Label4 = New System.Windows.Forms.Label()
+        Me.Label5 = New System.Windows.Forms.Label()
+        Me.ddlOR_Prefix = New System.Windows.Forms.ComboBox()
+        Me.btnSave = New CommonControls.qButton()
+        Me.Label6 = New System.Windows.Forms.Label()
+        Me.Label7 = New System.Windows.Forms.Label()
+        Me.Label8 = New System.Windows.Forms.Label()
+        Me.Label9 = New System.Windows.Forms.Label()
+        Me.txtAccreditation_no = New CommonControls.qTextBox()
+        Me.txtacc_date_issued = New CommonControls.qTextBox()
+        Me.txtacc_valid_until = New CommonControls.qTextBox()
+        Me.txtptu_no = New CommonControls.qTextBox()
+        Me.txtptu_valid_until = New CommonControls.qTextBox()
+        Me.txtptu_date_issued = New CommonControls.qTextBox()
+        Me.Label10 = New System.Windows.Forms.Label()
+        Me.txtReleased_date = New CommonControls.qTextBox()
+        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.GroupBox2 = New System.Windows.Forms.GroupBox()
+        Me.Label11 = New System.Windows.Forms.Label()
+        Me.txtRelease_no = New CommonControls.qTextBox()
+        Me.txtSN = New CommonControls.qTextBox()
+        Me.Label12 = New System.Windows.Forms.Label()
+        Me.txtMin = New CommonControls.qTextBox()
+        Me.Label13 = New System.Windows.Forms.Label()
         CType(Me.CloseButton1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupBox1.SuspendLayout()
         Me.GroupBox2.SuspendLayout()
@@ -84,7 +84,7 @@ Partial Class FormBIR
         Me.Label2.AutoSize = True
         Me.Label2.Location = New System.Drawing.Point(47, 77)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(102, 21)
+        Me.Label2.Size = New System.Drawing.Size(100, 21)
         Me.Label2.TabIndex = 2
         Me.Label2.Text = "VAT Register:"
         '
@@ -94,7 +94,7 @@ Partial Class FormBIR
         Me.rbtnYes.Checked = True
         Me.rbtnYes.Location = New System.Drawing.Point(167, 75)
         Me.rbtnYes.Name = "rbtnYes"
-        Me.rbtnYes.Size = New System.Drawing.Size(52, 25)
+        Me.rbtnYes.Size = New System.Drawing.Size(51, 25)
         Me.rbtnYes.TabIndex = 1
         Me.rbtnYes.TabStop = True
         Me.rbtnYes.Text = "Yes"
@@ -113,11 +113,11 @@ Partial Class FormBIR
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.Location = New System.Drawing.Point(46, 109)
+        Me.Label3.Location = New System.Drawing.Point(49, 109)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(78, 21)
+        Me.Label3.Size = New System.Drawing.Size(128, 21)
         Me.Label3.TabIndex = 5
-        Me.Label3.Text = "OR Prefix:"
+        Me.Label3.Text = "Document Prefix:"
         '
         'Label4
         '
@@ -133,7 +133,7 @@ Partial Class FormBIR
         Me.Label5.AutoSize = True
         Me.Label5.Location = New System.Drawing.Point(8, 101)
         Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(85, 21)
+        Me.Label5.Size = New System.Drawing.Size(84, 21)
         Me.Label5.TabIndex = 7
         Me.Label5.Text = "Valid Until:"
         '
@@ -143,7 +143,7 @@ Partial Class FormBIR
         Me.ddlOR_Prefix.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ddlOR_Prefix.FormattingEnabled = True
         Me.ddlOR_Prefix.Items.AddRange(New Object() {"O - Official Receipt", "R - Charge Invoice", "S - Cash Invoice", "T - Transaction #"})
-        Me.ddlOR_Prefix.Location = New System.Drawing.Point(167, 106)
+        Me.ddlOR_Prefix.Location = New System.Drawing.Point(178, 106)
         Me.ddlOR_Prefix.Name = "ddlOR_Prefix"
         Me.ddlOR_Prefix.Size = New System.Drawing.Size(200, 29)
         Me.ddlOR_Prefix.TabIndex = 3
@@ -184,7 +184,7 @@ Partial Class FormBIR
         Me.Label8.AutoSize = True
         Me.Label8.Location = New System.Drawing.Point(6, 101)
         Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(85, 21)
+        Me.Label8.Size = New System.Drawing.Size(84, 21)
         Me.Label8.TabIndex = 19
         Me.Label8.Text = "Valid Until:"
         '
@@ -248,7 +248,7 @@ Partial Class FormBIR
         'Label10
         '
         Me.Label10.AutoSize = True
-        Me.Label10.Location = New System.Drawing.Point(50, 185)
+        Me.Label10.Location = New System.Drawing.Point(53, 185)
         Me.Label10.Name = "Label10"
         Me.Label10.Size = New System.Drawing.Size(111, 21)
         Me.Label10.TabIndex = 21
@@ -257,7 +257,7 @@ Partial Class FormBIR
         'txtReleased_date
         '
         Me.txtReleased_date.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtReleased_date.Location = New System.Drawing.Point(167, 182)
+        Me.txtReleased_date.Location = New System.Drawing.Point(178, 182)
         Me.txtReleased_date.Name = "txtReleased_date"
         Me.txtReleased_date.Size = New System.Drawing.Size(200, 29)
         Me.txtReleased_date.TabIndex = 5
@@ -297,7 +297,7 @@ Partial Class FormBIR
         'Label11
         '
         Me.Label11.AutoSize = True
-        Me.Label11.Location = New System.Drawing.Point(46, 147)
+        Me.Label11.Location = New System.Drawing.Point(49, 147)
         Me.Label11.Name = "Label11"
         Me.Label11.Size = New System.Drawing.Size(91, 21)
         Me.Label11.TabIndex = 25
@@ -306,7 +306,7 @@ Partial Class FormBIR
         'txtRelease_no
         '
         Me.txtRelease_no.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtRelease_no.Location = New System.Drawing.Point(167, 144)
+        Me.txtRelease_no.Location = New System.Drawing.Point(178, 144)
         Me.txtRelease_no.Name = "txtRelease_no"
         Me.txtRelease_no.Size = New System.Drawing.Size(200, 29)
         Me.txtRelease_no.TabIndex = 4

@@ -35,7 +35,6 @@ Partial Class MainForm
         Me.TimerCutoff = New System.Windows.Forms.Timer(Me.components)
         Me.TimerUploadingOfSales = New System.Windows.Forms.Timer(Me.components)
         Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.QTableLayoutPanel1 = New CommonControls.qTableLayoutPanel()
         Me.btnUserAccount = New CommonControls.qButton()
         Me.btnTableCategory = New CommonControls.qButton()
@@ -107,7 +106,6 @@ Partial Class MainForm
         Me.ComplimentaryCodesQButton = New CommonControls.qButton()
         Me.ComplimentaryCategoryQButton = New CommonControls.qButton()
         Me.CloseButton1 = New CommonControls.CloseButton()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.QTableLayoutPanel1.SuspendLayout()
         CType(Me.CloseButton1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
@@ -164,11 +162,11 @@ Partial Class MainForm
         Me.Label4.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Segoe UI", 10.0!)
-        Me.Label4.Location = New System.Drawing.Point(953, 710)
+        Me.Label4.Location = New System.Drawing.Point(1031, 707)
         Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(130, 19)
+        Me.Label4.Size = New System.Drawing.Size(46, 19)
         Me.Label4.TabIndex = 12
-        Me.Label4.Text = "Powered by: QTECH"
+        Me.Label4.Text = "Demo"
         '
         'lblLogout
         '
@@ -196,18 +194,6 @@ Partial Class MainForm
         '
         'BackgroundWorker1
         '
-        '
-        'PictureBox1
-        '
-        Me.PictureBox1.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PictureBox1.BackColor = System.Drawing.Color.Transparent
-        Me.PictureBox1.BackgroundImage = Global.qResto.My.Resources.Resources.Qtech_icon
-        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox1.Location = New System.Drawing.Point(972, 622)
-        Me.PictureBox1.Name = "PictureBox1"
-        Me.PictureBox1.Size = New System.Drawing.Size(100, 100)
-        Me.PictureBox1.TabIndex = 11
-        Me.PictureBox1.TabStop = False
         '
         'QTableLayoutPanel1
         '
@@ -1431,7 +1417,6 @@ Partial Class MainForm
         Me.Controls.Add(Me.lblUser)
         Me.Controls.Add(Me.CloseButton1)
         Me.Controls.Add(Me.lblCompanyName)
-        Me.Controls.Add(Me.PictureBox1)
         Me.DoubleBuffered = True
         Me.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ForeColor = System.Drawing.Color.White
@@ -1443,7 +1428,6 @@ Partial Class MainForm
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Form1"
         Me.WindowState = System.Windows.Forms.FormWindowState.Maximized
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.QTableLayoutPanel1.ResumeLayout(False)
         Me.QTableLayoutPanel1.PerformLayout()
         CType(Me.CloseButton1, System.ComponentModel.ISupportInitialize).EndInit()
@@ -1465,7 +1449,6 @@ Partial Class MainForm
     Friend WithEvents lblDate As System.Windows.Forms.Label
     Friend WithEvents lblTime As System.Windows.Forms.Label
     Friend WithEvents timerDateTime As System.Windows.Forms.Timer
-    Friend WithEvents PictureBox1 As System.Windows.Forms.PictureBox
     Friend WithEvents btnTableCategory As CommonControls.qButton
     Friend WithEvents btnTables As CommonControls.qButton
     Friend WithEvents btnWaiters As CommonControls.qButton

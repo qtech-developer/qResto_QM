@@ -7,6 +7,9 @@ Public Class Register
     Dim com_func As New mCommonFunction
     Dim id As Integer = 0
     Private Sub btnSave_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnSave.Click
+        Dim is_override As Boolean
+        is_override = rbtnOverrideYes.Checked
+
         If (rbtnOverrideYes.Checked AndAlso String.IsNullOrEmpty(txtOverrideCode.Text)) Then
             MsgBox("Please enter an override code!", MsgBoxStyle.Exclamation, "qResto")
             Return
@@ -14,13 +17,13 @@ Public Class Register
 
         Dim code_to_save As Object
 
-        If rbtnOverrideYes.Checked Then
+        If is_override Then
             code_to_save = HashOverrideCode(txtOverrideCode.Text)
         Else
             code_to_save = ""
         End If
 
-        If txtOverrideCode.Text.Length <> 6 Then
+        If txtOverrideCode.Text.Length <> 6 And is_override Then
             MsgBox("The override code must be exactly 6 characters long!", MsgBoxStyle.Exclamation, "qResto")
             txtOverrideCode.Focus()
             Return
