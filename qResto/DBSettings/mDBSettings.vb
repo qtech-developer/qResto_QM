@@ -37,14 +37,14 @@ Public Class mDBSettings
         End If
     End Sub
 
-    Public Sub mClose_DB()
-        If Not sql_conn Is Nothing Then
-            If sql_conn.State = 1 Then
-                sql_conn.Close()
-                sql_conn.Dispose()
-            End If
-        End If
-    End Sub
+    'Public Sub mClose_DB()
+    '    If Not sql_conn Is Nothing Then
+    '        If sql_conn.State = 1 Then
+    '            sql_conn.Close()
+    '            sql_conn.Dispose()
+    '        End If
+    '    End If
+    'End Sub
 
     Public Function mExecProcStr(ByVal sp_name As String, Optional ByVal prmArray() As SqlParameter = Nothing, Optional ByVal values() As String = Nothing) As String
         Dim ret_val As String = ""
@@ -72,116 +72,82 @@ Public Class mDBSettings
 
         Return ret_val
     End Function
+    'Public Function mExecProcDt(ByVal sp_name As String, Optional ByVal prmArray() As SqlParameter = Nothing, Optional ByVal values() As String = Nothing) As DataTable
+    '    Dim ds As New DataSet
 
-    Public Function mExecProcScalarStr(ByVal sp_name As String, Optional ByVal prmArray() As SqlParameter = Nothing, Optional ByVal values() As String = Nothing) As String
-        Dim ret_val As String = ""
+    '    mOpen_DB()
 
-        Try
-            mOpen_DB()
-            sql_command = New SqlCommand(sp_name, sql_conn)
-            With sql_command
-                .CommandType = CommandType.StoredProcedure
+    '    sql_command = New SqlCommand(sp_name, sql_conn)
+    '    With sql_command
+    '        .CommandType = CommandType.StoredProcedure
 
-                If Not prmArray Is Nothing Then
-                    Dim j As Integer
-                    For j = 0 To prmArray.Length - 1
-                        .Parameters.Add(prmArray(j)).Value = values(j)
-                    Next j
-                End If
-            End With
+    '        If Not prmArray Is Nothing Then
+    '            Dim j As Integer
+    '            For j = 0 To prmArray.Length - 1
+    '                .Parameters.Add(prmArray(j)).Value = values(j)
+    '            Next j
+    '        End If
 
-            ' ExecuteScalar grabs the first column of the first row!
-            Dim dbResult As Object = sql_command.ExecuteScalar()
+    '        .ExecuteNonQuery()
+    '    End With
 
-            If dbResult IsNot Nothing AndAlso Not IsDBNull(dbResult) Then
-                ret_val = dbResult.ToString()
-            End If
+    '    Dim myDataAdapter As New SqlDataAdapter(sql_command)
+    '    myDataAdapter.Fill(ds)
+    '    Me.mClose_DB()
 
-            mClose_DB()
-        Catch ex As Exception
-            ret_val = "" ' Returning blank is usually safer than returning the error message string for scalar checks
-            Me.mClose_DB()
-        End Try
+    '    Return ds.Tables(0)
+    'End Function
 
-        Return ret_val
-    End Function
+    'Public Function mExecProcDs(ByVal sp_name As String, Optional ByVal prmArray() As SqlParameter = Nothing, Optional ByVal values() As String = Nothing) As DataSet
+    '    Dim ds As New DataSet
 
-    Public Function mExecProcDt(ByVal sp_name As String, Optional ByVal prmArray() As SqlParameter = Nothing, Optional ByVal values() As String = Nothing) As DataTable
-        Dim ds As New DataSet
+    '    mOpen_DB()
 
-        mOpen_DB()
+    '    sql_command = New SqlCommand(sp_name, sql_conn)
+    '    With sql_command
+    '        .CommandType = CommandType.StoredProcedure
 
-        sql_command = New SqlCommand(sp_name, sql_conn)
-        With sql_command
-            .CommandType = CommandType.StoredProcedure
+    '        If Not prmArray Is Nothing Then
+    '            Dim j As Integer
+    '            For j = 0 To prmArray.Length - 1
+    '                .Parameters.Add(prmArray(j)).Value = values(j)
+    '            Next j
+    '        End If
 
-            If Not prmArray Is Nothing Then
-                Dim j As Integer
-                For j = 0 To prmArray.Length - 1
-                    .Parameters.Add(prmArray(j)).Value = values(j)
-                Next j
-            End If
+    '        .ExecuteNonQuery()
+    '    End With
 
-            .ExecuteNonQuery()
-        End With
+    '    Dim myDataAdapter As New SqlDataAdapter(sql_command)
+    '    myDataAdapter.Fill(ds)
+    '    Me.mClose_DB()
 
-        Dim myDataAdapter As New SqlDataAdapter(sql_command)
-        myDataAdapter.Fill(ds)
-        Me.mClose_DB()
+    '    Return ds
+    'End Function
 
-        Return ds.Tables(0)
-    End Function
+    'Public Function mExecProcNoParam(ByVal sp_name As String) As String
+    '    Dim ret_val As String = ""
 
-    Public Function mExecProcDs(ByVal sp_name As String, Optional ByVal prmArray() As SqlParameter = Nothing, Optional ByVal values() As String = Nothing) As DataSet
-        Dim ds As New DataSet
-
-        mOpen_DB()
-
-        sql_command = New SqlCommand(sp_name, sql_conn)
-        With sql_command
-            .CommandType = CommandType.StoredProcedure
-
-            If Not prmArray Is Nothing Then
-                Dim j As Integer
-                For j = 0 To prmArray.Length - 1
-                    .Parameters.Add(prmArray(j)).Value = values(j)
-                Next j
-            End If
-
-            .ExecuteNonQuery()
-        End With
-
-        Dim myDataAdapter As New SqlDataAdapter(sql_command)
-        myDataAdapter.Fill(ds)
-        Me.mClose_DB()
-
-        Return ds
-    End Function
-
-    Public Function mExecProcNoParam(ByVal sp_name As String) As String
-        Dim ret_val As String = ""
-
-        mOpen_DB()
-        sql_command = New SqlCommand(sp_name, sql_conn)
-        sql_command.CommandType = CommandType.StoredProcedure
-        ret_val = sql_command.ExecuteNonQuery
-        mClose_DB()
-        Return ret_val
-    End Function
-    Public Function mExecProcNoParamReturn(ByVal sp_name As String) As String
-        Dim ret_val As String = ""
-        mClose_DB()
-        mOpen_DB()
-        sql_command = New SqlCommand(sp_name, sql_conn)
-        sql_command.CommandType = CommandType.StoredProcedure
-        Dim retValParam As New SqlParameter("@RETURN_VALUE", SqlDbType.Int)
-        retValParam.Direction = ParameterDirection.ReturnValue
-        sql_command.Parameters.Add(retValParam)
-        Dim reader As SqlDataReader = sql_command.ExecuteReader()
-        ret_val = retValParam.Value
-        mClose_DB()
-        Return ret_val
-    End Function
+    '    mOpen_DB()
+    '    sql_command = New SqlCommand(sp_name, sql_conn)
+    '    sql_command.CommandType = CommandType.StoredProcedure
+    '    ret_val = sql_command.ExecuteNonQuery
+    '    mClose_DB()
+    '    Return ret_val
+    'End Function
+    'Public Function mExecProcNoParamReturn(ByVal sp_name As String) As String
+    '    Dim ret_val As String = ""
+    '    mClose_DB()
+    '    mOpen_DB()
+    '    sql_command = New SqlCommand(sp_name, sql_conn)
+    '    sql_command.CommandType = CommandType.StoredProcedure
+    '    Dim retValParam As New SqlParameter("@RETURN_VALUE", SqlDbType.Int)
+    '    retValParam.Direction = ParameterDirection.ReturnValue
+    '    sql_command.Parameters.Add(retValParam)
+    '    Dim reader As SqlDataReader = sql_command.ExecuteReader()
+    '    ret_val = retValParam.Value
+    '    mClose_DB()
+    '    Return ret_val
+    'End Function
     Public Function mExecProcReturnValue(ByVal sp_name As String, Optional ByVal prmArray() As SqlParameter = Nothing, Optional ByVal values() As String = Nothing) As String
         Dim ret_val As String = ""
 
@@ -214,32 +180,92 @@ Public Class mDBSettings
 
         Return ret_val
     End Function
-    Public Function mExecProcReturnValueBoolean(ByVal sp_name As String, Optional ByVal prmArray() As SqlParameter = Nothing, Optional ByVal values() As String = Nothing) As Boolean
-        Dim ret_val As Boolean = False
+    Public Function mExecProcReturnValueGuid(ByVal sp_name As String,
+                                         Optional ByVal prmArray() As SqlParameter = Nothing,
+                                         Optional ByVal values() As Object = Nothing) As Guid?
+        Dim ret_val As Guid? = Nothing
 
         Try
             mOpen_DB()
 
-            sql_command = New SqlCommand(sp_name, sql_conn)
-            With sql_command
-                .CommandType = CommandType.Text
+            Using cmd As New SqlCommand(sp_name, sql_conn)
+                cmd.CommandType = CommandType.StoredProcedure
 
-                If Not prmArray Is Nothing Then
-                    Dim j As Integer
-                    For j = 0 To prmArray.Length - 1
-                        .Parameters.Add(prmArray(j)).Value = values(j)
-                    Next j
+                If prmArray IsNot Nothing Then
+                    cmd.Parameters.AddRange(prmArray)
+
+                    If values IsNot Nothing AndAlso values.Length = prmArray.Length Then
+                        For i As Integer = 0 To prmArray.Length - 1
+                            Dim p = cmd.Parameters(i)
+                            If p.Direction = ParameterDirection.Input OrElse p.Direction = ParameterDirection.InputOutput Then
+                                p.Value = If(values(i) Is Nothing, CType(DBNull.Value, Object), values(i))
+                            End If
+                        Next
+                    End If
                 End If
-                ret_val = Convert.ToBoolean(.ExecuteScalar())
-            End With
 
+                ' UNIQUEIDENTIFIER OUTPUT named "preturn"
+                Dim pOut As New SqlParameter("preturn", SqlDbType.UniqueIdentifier)
+                pOut.Direction = ParameterDirection.Output
+                cmd.Parameters.Add(pOut)
 
-            mClose_DB()
+                cmd.ExecuteNonQuery()
+
+                If Not (cmd.Parameters("preturn").Value Is DBNull.Value OrElse cmd.Parameters("preturn").Value Is Nothing) Then
+                    ret_val = DirectCast(cmd.Parameters("preturn").Value, Guid)
+                End If
+            End Using
+
         Catch ex As Exception
-            ret_val = ex.Message.ToString
-            Me.mClose_DB()
+            ' Optional: log ex.Message; returning Nothing keeps signature simple
+            ret_val = Nothing
         Finally
-            Me.mClose_DB()
+            mClose_DB()
+        End Try
+
+        Return ret_val
+    End Function
+    Public Function mExecProcReturnValueString(ByVal sp_name As String,
+                                           Optional ByVal prmArray() As SqlParameter = Nothing,
+                                           Optional ByVal values() As String = Nothing) As String
+        Dim ret_val As String = Nothing
+
+        Try
+            mOpen_DB()
+
+            Using cmd As New SqlCommand(sp_name, sql_conn)
+                cmd.CommandType = CommandType.StoredProcedure
+
+                ' Add input parameters (do not touch output ones)
+                If prmArray IsNot Nothing Then
+                    cmd.Parameters.AddRange(prmArray)
+
+                    ' If you pass a parallel values() array, only seed INPUT / INPUTOUTPUT params
+                    If values IsNot Nothing AndAlso values.Length = prmArray.Length Then
+                        For i As Integer = 0 To prmArray.Length - 1
+                            Dim p = cmd.Parameters(i)
+                            If p.Direction = ParameterDirection.Input OrElse p.Direction = ParameterDirection.InputOutput Then
+                                p.Value = If(values(i), DBNull.Value)
+                            End If
+                        Next
+                    End If
+                End If
+
+                ' Add the NVARCHAR(MAX) OUTPUT parameter (make sure name matches your SP!)
+                Dim pOut As New SqlParameter("preturn", SqlDbType.NVarChar, -1) ' -1 = MAX
+                pOut.Direction = ParameterDirection.Output
+                cmd.Parameters.Add(pOut)
+
+                cmd.ExecuteNonQuery()
+
+                ret_val = If(cmd.Parameters("preturn").Value Is DBNull.Value,
+                         Nothing,
+                         CStr(cmd.Parameters("preturn").Value))
+            End Using
+        Catch ex As Exception
+            ret_val = ex.Message
+        Finally
+            mClose_DB()
         End Try
 
         Return ret_val
@@ -274,6 +300,131 @@ Public Class mDBSettings
             mClose_DB()
         Catch ex As Exception
             ret_val = ex.Message.ToString
+            Me.mClose_DB()
+        End Try
+
+        Return ret_val
+    End Function
+
+    Public Sub mClose_DB()
+        ' Before: only closed when State = Open, so a broken connection was never disposed
+        If sql_conn IsNot Nothing Then
+            Try
+                sql_conn.Close()
+            Finally
+                sql_conn.Dispose()
+                sql_conn = Nothing
+            End Try
+        End If
+    End Sub
+
+    Public Function mExecProcDt(ByVal sp_name As String, Optional ByVal prmArray() As SqlParameter = Nothing, Optional ByVal values() As String = Nothing) As DataTable
+        Dim ds As New DataSet
+        Try
+            mOpen_DB()
+            sql_command = New SqlCommand(sp_name, sql_conn)
+            With sql_command
+                .CommandType = CommandType.StoredProcedure
+                If Not prmArray Is Nothing Then
+                    For j As Integer = 0 To prmArray.Length - 1
+                        .Parameters.Add(prmArray(j)).Value = values(j)
+                    Next j
+                End If
+                .ExecuteNonQuery()          ' unchanged (see FIX-double-query.md)
+            End With
+            Using myDataAdapter As New SqlDataAdapter(sql_command)
+                myDataAdapter.Fill(ds)
+            End Using
+        Finally
+            Me.mClose_DB()
+        End Try
+        Return ds.Tables(0)
+    End Function
+
+    Public Function mExecProcDs(ByVal sp_name As String, Optional ByVal prmArray() As SqlParameter = Nothing, Optional ByVal values() As String = Nothing) As DataSet
+        Dim ds As New DataSet
+        Try
+            mOpen_DB()
+            sql_command = New SqlCommand(sp_name, sql_conn)
+            With sql_command
+                .CommandType = CommandType.StoredProcedure
+                If Not prmArray Is Nothing Then
+                    For j As Integer = 0 To prmArray.Length - 1
+                        .Parameters.Add(prmArray(j)).Value = values(j)
+                    Next j
+                End If
+                .ExecuteNonQuery()          ' unchanged (see FIX-double-query.md)
+            End With
+            Using myDataAdapter As New SqlDataAdapter(sql_command)
+                myDataAdapter.Fill(ds)
+            End Using
+        Finally
+            Me.mClose_DB()
+        End Try
+        Return ds
+    End Function
+
+    Public Function mExecProcNoParam(ByVal sp_name As String) As String
+        Dim ret_val As String = ""
+        Try
+            mOpen_DB()
+            sql_command = New SqlCommand(sp_name, sql_conn)
+            sql_command.CommandType = CommandType.StoredProcedure
+            ret_val = sql_command.ExecuteNonQuery
+        Finally
+            mClose_DB()
+        End Try
+        Return ret_val
+    End Function
+
+    ' Not called anywhere today. Same behaviour as before, plus the Finally.
+    ' (It reads the return value before the reader is closed, so it always
+    '  returns "". Fix that only if something starts using it.)
+    Public Function mExecProcNoParamReturn(ByVal sp_name As String) As String
+        Dim ret_val As String = ""
+        mClose_DB()
+        Try
+            mOpen_DB()
+            sql_command = New SqlCommand(sp_name, sql_conn)
+            sql_command.CommandType = CommandType.StoredProcedure
+            Dim retValParam As New SqlParameter("@RETURN_VALUE", SqlDbType.Int)
+            retValParam.Direction = ParameterDirection.ReturnValue
+            sql_command.Parameters.Add(retValParam)
+            Dim reader As SqlDataReader = sql_command.ExecuteReader()
+            ret_val = Convert.ToString(retValParam.Value)
+        Finally
+            mClose_DB()
+        End Try
+        Return ret_val
+    End Function
+
+    Public Function mExecProcScalarStr(ByVal sp_name As String, Optional ByVal prmArray() As SqlParameter = Nothing, Optional ByVal values() As String = Nothing) As String
+        Dim ret_val As String = ""
+
+        Try
+            mOpen_DB()
+            sql_command = New SqlCommand(sp_name, sql_conn)
+            With sql_command
+                .CommandType = CommandType.StoredProcedure
+
+                If Not prmArray Is Nothing Then
+                    Dim j As Integer
+                    For j = 0 To prmArray.Length - 1
+                        .Parameters.Add(prmArray(j)).Value = values(j)
+                    Next j
+                End If
+            End With
+
+            ' ExecuteScalar grabs the first column of the first row!
+            Dim dbResult As Object = sql_command.ExecuteScalar()
+
+            If dbResult IsNot Nothing AndAlso Not IsDBNull(dbResult) Then
+                ret_val = dbResult.ToString()
+            End If
+
+            mClose_DB()
+        Catch ex As Exception
+            ret_val = "" ' Returning blank is usually safer than returning the error message string for scalar checks
             Me.mClose_DB()
         End Try
 

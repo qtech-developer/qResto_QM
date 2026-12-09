@@ -21,6 +21,7 @@ Public Class FormPayment
     Dim person_with_disability_count As Integer
     Dim company_count As Integer
     Dim processed_by_user As String
+    Dim rulesTable As New TablesCodes
 #Region "Mode of Payment"
     Private Sub rbtnCash_CheckedChanged(ByVal sender As System.Object, ByVal e As System.EventArgs)
 
@@ -1332,6 +1333,7 @@ Public Class FormPayment
         insertBillingStatementMenuOrders(billing_id)
         printing.PrintBillingStatement(billing_id)
         rules.mBillReleased(mGlobalVariables.mTransactionID)
+        Dim result As String = rulesTable.mUpdateTableTransaction(mGlobalVariables.mTransactionID, mGlobalVariables.mTableID, txtCustomerCount.Value)
         Me.DialogResult = System.Windows.Forms.DialogResult.OK
         pole_display.PoleDisplayMessage("**Next Customer**", "")
         Me.Close()

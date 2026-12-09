@@ -67,6 +67,7 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.configuration" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
@@ -99,6 +100,7 @@
       <DependentUpon>crptOrders.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="CrystalWarmUp.vb" />
     <Compile Include="FormOrderType.Designer.vb">
       <DependentUpon>FormOrderType.vb</DependentUpon>
     </Compile>

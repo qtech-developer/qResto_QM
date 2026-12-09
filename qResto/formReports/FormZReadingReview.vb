@@ -8,9 +8,10 @@ Public Class FormZReadingReview
     Dim rules_user As New UserCodes
     Dim com_func As New mCommonFunction
     Dim rules As New ZReadingCodes
+    Private report As New CrystalDecisions.CrystalReports.Engine.ReportDocument
     Private Sub ViewReading(ByVal cutoff_date As DateTime)
         Try
-            Dim report As New CrystalDecisions.CrystalReports.Engine.ReportDocument
+            ReleaseReport()
             'Dim reportPath As String
             report = New crptZReadingReview
             'reportPath = Application.StartupPath & "\" & "crptPersonalCredit2.rpt"
@@ -40,5 +41,18 @@ Public Class FormZReadingReview
             MsgBox("Z Reading has already been reprinted!", MsgBoxStyle.Exclamation, "qResto")
         End If
 
+    End Sub
+
+    Private Sub ReleaseReport()
+        CrystalReportViewer1.ReportSource = Nothing
+        If report IsNot Nothing Then
+            report.Close()
+            report.Dispose()
+            report = Nothing
+        End If
+    End Sub
+
+    Private Sub FormZReadingReview_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
+        ReleaseReport()
     End Sub
 End Class

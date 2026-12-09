@@ -9,9 +9,10 @@ Public Class FormXReport
     Dim com_func As New mCommonFunction
     Dim rules As New XReadingCodes
     Dim printing As New Printing
+    Private report As New CrystalDecisions.CrystalReports.Engine.ReportDocument
     Private Sub ViewReading(ByVal id As Integer)
         Try
-            Dim report As New CrystalDecisions.CrystalReports.Engine.ReportDocument
+
             'Dim reportPath As String
             report = New crptXReading
             'reportPath = Application.StartupPath & "\" & "crptPersonalCredit2.rpt"
@@ -47,5 +48,18 @@ Public Class FormXReport
     Private Sub FormXReport_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         Dim result As Integer = rules.mInsertXReading(mShiftID)
         ViewReading(result)
+    End Sub
+
+    Private Sub ReleaseReport()
+        CrystalReportViewer1.ReportSource = Nothing
+        If report IsNot Nothing Then
+            report.Close()
+            report.Dispose()
+            report = Nothing
+        End If
+    End Sub
+
+    Private Sub FormXReport_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
+        ReleaseReport()
     End Sub
 End Class
